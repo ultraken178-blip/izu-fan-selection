@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   // 決済と申し込みの受け口（Google Apps Script）
-  var ENDPOINT = 'https://script.google.com/macros/s/AKfycby_3R1FuM4x7MEMmgOjmGkQ_RfFb8kTzM0bKzdhrUJm3XwnIJw9EYhekpGtXxCWBgLX/exec';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxg6iNWFrZCdZdwyvbJ46pFObkCMlNFdLEjkuC2Zvzq2sGRwvyRjoOYv5K5_EEY5Y0f7g/exec';
 
   var C = window.CATALOG || { products: [], makers: [], regions: {}, groups: {}, categories: [], shipping: { base: 0, cool: 0, freeOver: 0 } };
   var $ = function (s, r) { return (r || document).querySelector(s); };

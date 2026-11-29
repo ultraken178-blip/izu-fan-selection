@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F4EEE3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho+B1:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261130b">
+<link rel="stylesheet" href="assets/style.css?v=20261130c">
 </head>
 <body>
 <div class="sample-bar">ただいま公開準備中です。商品の販売はまだ始まっていません。</div>
@@ -55,19 +55,27 @@
         <li>お振り込み額は、<b>その月の売上 − 販売手数料</b>（FREE 15%／STANDARD 10%／PREMIUM 7%）です。請求書のやりとりは不要です。</li>
         <li>振込手数料は出品者さまのご負担とし、お振り込み額から差し引きます。</li>
         <li>お振り込み額が1,000円に満たない月は、翌月以降にまとめてお振り込みします。</li>
-        <li>お振り込み先の口座は、掲載の準備のときに伺います。</li>
+        <li>お振り込み先の口座は、下のお申し込みフォームで伺います。</li>
       </ul>
     </div>
   </section>
   <section class="sec" id="apply" style="padding-top:0;scroll-margin-top:80px">
     <div class="sec-head"><span class="en">APPLY</span><h2>出品のお申し込み</h2><p class="lead">プランを選んで、必要事項を入力してください。STANDARD・PREMIUMは、送信のあとにカードのお支払い画面へ進みます。2営業日以内に担当からご連絡します。</p></div>
-    <form class="form" id="early-form" data-endpoint="https://script.google.com/macros/s/AKfycby_3R1FuM4x7MEMmgOjmGkQ_RfFb8kTzM0bKzdhrUJm3XwnIJw9EYhekpGtXxCWBgLX/exec">
+    <form class="form" id="early-form" data-endpoint="https://script.google.com/macros/s/AKfycbxg6iNWFrZCdZdwyvbJ46pFObkCMlNFdLEjkuC2Zvzq2sGRwvyRjoOYv5K5_EEY5Y0f7g/exec">
       <div class="field"><label class="lbl" for="f-kind">お申し込みの内容<em>必須</em></label>
         <select id="f-kind" name="kind"><option value="EC出品 FREE">FREE（月0円・販売手数料15%）</option><option value="EC出品 STANDARD" selected>STANDARD（月3,000円・販売手数料10%）</option><option value="EC出品 PREMIUM">PREMIUM（月8,000円・販売手数料7%）</option></select></div>
       <div class="field"><label class="lbl" for="f-company">会社名・屋号<em>必須</em></label><input id="f-company" required name="company" autocomplete="organization"></div>
       <div class="field"><label class="lbl" for="f-name">お名前<em>必須</em></label><input id="f-name" required name="name" autocomplete="name"></div>
       <div class="field"><label class="lbl" for="f-email">メールアドレス<em>必須</em></label><input id="f-email" required type="email" name="email" autocomplete="email"></div>
       <div class="field"><label class="lbl" for="f-tel">電話番号</label><input id="f-tel" name="tel" type="tel" autocomplete="tel"></div>
+      <fieldset class="bankset"><legend>売上の振込先<small>毎月の売上をお振り込みする口座</small></legend>
+        <div class="field"><label class="lbl" for="f-bank">銀行名<em>必須</em></label><input id="f-bank" required name="bank" placeholder="例：静岡銀行"></div>
+        <div class="field"><label class="lbl" for="f-branch">支店名<em>必須</em></label><input id="f-branch" required name="branch" placeholder="例：三島支店"></div>
+        <div class="field"><label class="lbl" for="f-acct-type">口座の種別<em>必須</em></label><select id="f-acct-type" name="acctType"><option>普通</option><option>当座</option></select></div>
+        <div class="field"><label class="lbl" for="f-acct-no">口座番号（7桁）<em>必須</em></label><input id="f-acct-no" required name="acctNo" inputmode="numeric" pattern="[0-9０-９]{7}" maxlength="7" autocomplete="off"></div>
+        <div class="field"><label class="lbl" for="f-holder">口座名義（カナ）<em>必須</em></label><input id="f-holder" required name="holder" placeholder="例：カ）マチノプロデューサーズ" autocomplete="off"></div>
+        <p class="note" style="margin:0">口座番号は、売上のお振り込みにだけ使います。通知メールには全桁を載せず、担当者だけが見られる一覧に保存します。</p>
+      </fieldset>
       <div class="field"><label class="lbl" for="f-items">出品したい品の名前（複数ある場合は改行で）</label><textarea id="f-items" name="items" rows="3"></textarea></div>
       <div class="field photo-field">
         <label class="lbl" for="ec-photos">出品したい品の写真</label>
@@ -165,7 +173,8 @@
       });})).then(function(photos){
         return fetch(ep,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({
           kind:el.kind.value,company:el.company.value,name:el.name.value,email:el.email.value,tel:el.tel.value,
-          items:el.items.value,msg:el.msg.value,agree:el.agree.checked,website:el.website.value,photos:photos})});
+          items:el.items.value,msg:el.msg.value,agree:el.agree.checked,website:el.website.value,photos:photos,
+          bank:el.bank.value,branch:el.branch.value,acctType:el.acctType.value,acctNo:el.acctNo.value,holder:el.holder.value})});
       }).then(function(r){return r.json();}).then(function(j){
         if(!j.ok){var er=new Error(j.error||'送信に失敗しました。');er.user=true;throw er;}
         var pay={'EC出品 STANDARD':'https://buy.stripe.com/aFa6oJ1IycPAdTf2uZbQY05','EC出品 PREMIUM':'https://buy.stripe.com/aFadRbevk5n82ax8TnbQY06'}[el.kind.value],mail=el.email.value;

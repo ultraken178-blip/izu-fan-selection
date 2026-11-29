@@ -363,3 +363,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
 .js .reveal.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+
+.bankset{border:1px solid var(--line);padding:14px 18px 16px;margin:4px 0 18px;min-width:0}
+.bankset legend{font-weight:700;padding:0 8px;letter-spacing:.06em}
+.bankset legend small{display:block;font-weight:400;font-size:12px;opacity:.75;letter-spacing:0}
