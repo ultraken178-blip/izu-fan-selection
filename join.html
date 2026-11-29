@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>出品のご案内｜しずおか作り手市場</title>
+<meta name="description" content="静岡の特産品をつくる方へ。しずおか作り手市場への出品のご案内です。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="sample-bar">試作版です。掲載している商品・作り手はサンプルで、まだ購入はできません。</div>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="しずおか作り手市場 トップへ"><span class="logo-mark">作</span><span class="logo-text"><b>しずおか作り手市場</b><small>SHIZUOKA MAKERS</small></span></a>
+  <nav class="nav" aria-label="メイン">
+    <a class="hide-sm" href="index.html#products">商品をさがす</a>
+    <a class="hide-sm" href="index.html#makers-sec">作り手</a>
+    <a class="hide-sm" href="join.html">出品したい方へ</a>
+    <a class="cart-link" href="cart.html">カート <span class="cart-count" data-cart-count>0</span></a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="現在地"><a href="index.html">トップ</a> › 出品のご案内</nav>
+  <section class="hero" style="grid-template-columns:1fr">
+    <div><span class="hero-eyebrow">静岡県内の生産者・事業者の方へ</span>
+    <h1>あなたの商品を、<br><em>想いごと</em>全国へ。</h1>
+    <p>しずおか作り手市場は、商品より先に「つくる人」を紹介するお店です。写真撮影やSNSでのご紹介もお手伝いします。出品には簡単な審査があります。</p></div>
+  </section>
+  <section class="sec">
+    <div class="sec-head"><h2>出品プラン</h2><p>金額はすべて税込</p></div>
+    <div class="makers">
+      <div class="maker-card"><b style="font-family:var(--f-head);font-size:20px">FREE</b><div class="price">0<small>円/月</small></div><ul style="margin:0;padding-left:1.2em;font-size:14px"><li>掲載 1〜3品</li><li>販売手数料 15%</li></ul></div>
+      <div class="maker-card" style="border:2px solid var(--mikan)"><b style="font-family:var(--f-head);font-size:20px">STANDARD <span class="badge" style="position:static;background:var(--mikan)">おすすめ</span></b><div class="price">3,000<small>円/月</small></div><ul style="margin:0;padding-left:1.2em;font-size:14px"><li>掲載 4〜10品</li><li>販売手数料 10%</li><li>写真撮影 1回</li><li>SNSでのご紹介 月1回</li></ul></div>
+      <div class="maker-card"><b style="font-family:var(--f-head);font-size:20px">PREMIUM</b><div class="price">8,000<small>円/月</small></div><ul style="margin:0;padding-left:1.2em;font-size:14px"><li>掲載 無制限</li><li>販売手数料 7%</li><li>写真撮影 無制限</li><li>SNSでのご紹介 月3回</li><li>インフルエンサー連携</li></ul></div>
+    </div>
+    <p class="result-note" style="margin-top:14px">現在、酒類の出品はお受けしていません。STANDARD・PREMIUMは、審査を通過した方にお支払いのご案内をお送りします。</p>
+  </section>
+  <section class="sec" id="apply" style="scroll-margin-top:80px">
+    <div class="sec-head"><h2>出品の仮申し込み</h2><p>2営業日以内にご連絡します。この時点ではお支払いは発生しません。</p></div>
+        <form class="form-card" id="early-form" data-endpoint="https://script.google.com/macros/s/AKfycby_3R1FuM4x7MEMmgOjmGkQ_RfFb8kTzM0bKzdhrUJm3XwnIJw9EYhekpGtXxCWBgLX/exec">
+      <p><label>お申し込みの内容<br>
+        <select name="kind">
+          <option>EC出品 FREE</option><option>EC出品 STANDARD</option><option>EC出品 PREMIUM</option>
+        </select></label></p>
+      <p><label>会社名・屋号<br><input required name="company"></label></p>
+      <p><label>お名前<br><input required name="name"></label></p>
+      <p><label>メールアドレス<br><input required type="email" name="email"></label></p>
+      <p><label>電話番号<br><input name="tel" type="tel"></label></p>
+            <p><label>出品したい商品名（複数ある場合は改行で）<br><textarea name="items" rows="3"></textarea></label></p>
+      <div class="photo-field">
+        <label for="ec-photos" style="font-weight:600">出品したい商品の画像（任意）</label>
+        <p class="meta" style="margin:0">JPG・PNG・HEICなど／10枚まで・1枚10MBまで。スマホのカメラロールから選べます。</p>
+        <label class="btn btn-ghost pick" for="ec-photos">＋ 画像を選ぶ</label>
+        <input type="file" id="ec-photos" accept="image/*" multiple class="vh">
+        <div class="pthumbs" id="ec-thumbs"></div>
+        <p class="meta" id="ec-photo-note" aria-live="polite" style="margin:0"></p>
+      </div>
+      <p><label>ひとこと（お店のURL・ご質問など）<br><textarea name="msg" rows="4"></textarea></label></p>
+      <p style="font-size:14px"><label><input type="checkbox" name="agree" required> <a href="#terms-note">利用規約</a>と<a href="#terms-note">プライバシーポリシー</a>に同意します</label></p>
+      <p class="vh" aria-hidden="true"><label>空欄のままにしてください<input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <button class="btn btn-primary" type="submit">仮申し込みを送る</button>
+      <p class="form-msg" id="form-msg" hidden></p>
+    </form>
+
+    <p class="result-note" id="terms-note" style="margin-top:12px">出品規約・プライバシーポリシーは、販売開始までにこのサイトに掲載します（運営：株式会社まちのプロデューサーズ）。</p>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div><b>しずおか作り手市場</b>静岡の特産品をつくる人を、買って応援するお店です。伊豆・駿河・遠江、県内各地の作り手から直接お届けします。<br>運営：株式会社まちのプロデューサーズ</div>
+  <div><b>お買いもの</b><ul><li><a href="index.html#products">商品をさがす</a></li><li><a href="index.html#makers-sec">作り手</a></li><li><a href="cart.html">カート</a></li></ul></div>
+  <div><b>出品したい方へ</b><ul><li><a href="join.html">出品のご案内</a></li><li><a href="join.html#apply">仮申し込み</a></li></ul></div>
+  <p class="copy">© <span id="year">2026</span> 株式会社まちのプロデューサーズ　※特定商取引法に基づく表記・返品について は、販売開始までに掲載します。</p>
+</div></footer>
+<script src="data/catalog.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var inp=document.getElementById('ec-photos'),box=document.getElementById('ec-thumbs'),note=document.getElementById('ec-photo-note');
+  if(inp){
+    var files=[],MAX=10,MB=10;
+    var render=function(){
+      box.textContent='';
+      files.forEach(function(f,i){
+        var d=document.createElement('div');d.className='thumb';
+        var img=document.createElement('img');img.alt=f.name;img.src=URL.createObjectURL(f);img.onload=function(){URL.revokeObjectURL(img.src);};
+        var x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label',f.name+' を外す');
+        x.addEventListener('click',function(){files.splice(i,1);render();});
+        d.appendChild(img);d.appendChild(x);box.appendChild(d);
+      });
+      if(!note.dataset.warn)note.textContent=files.length?files.length+'枚を選択中（あと'+(MAX-files.length)+'枚）':'';
+      note.dataset.warn='';
+    };
+    inp.addEventListener('change',function(){
+      var skipped=[];
+      Array.prototype.forEach.call(inp.files,function(f){
+        if(!/^image\//.test(f.type)&&!/\.(heic|heif)$/i.test(f.name)){skipped.push(f.name+'（画像ではありません）');return;}
+        if(f.size>MB*1024*1024){skipped.push(f.name+'（'+MB+'MBを超えています）');return;}
+        if(files.length>=MAX){skipped.push(f.name+'（'+MAX+'枚を超えています）');return;}
+        files.push(f);
+      });
+      inp.value='';
+      if(skipped.length){note.dataset.warn='1';note.textContent='追加できなかった画像：'+skipped.join('、');}
+      render();
+    });
+  }
+  var f=document.getElementById('early-form');
+  if(f){
+    var msgEl=document.getElementById('form-msg'),btn=f.querySelector('button[type=submit]');
+    var say=function(t,bad){msgEl.textContent=t;msgEl.style.color=bad?'#B3261E':'';msgEl.hidden=false;};
+    // 画像を長い辺2000pxまでのJPEGに縮小してから送る（ブラウザで読めない形式はそのまま）
+    var shrink=function(file){return new Promise(function(res){
+      var url=URL.createObjectURL(file),img=new Image();
+      img.onload=function(){
+        var M=2000,w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,M/Math.max(w,h));
+        var c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
+        var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function(b){res(b?{blob:b,name:file.name.replace(/\.[^.]*$/,'')+'.jpg',type:'image/jpeg'}:{blob:file,name:file.name,type:file.type});},'image/jpeg',0.85);
+      };
+      img.onerror=function(){URL.revokeObjectURL(url);res({blob:file,name:file.name,type:(file.type||(/\.heif$/i.test(file.name)?'image/heif':'image/heic')).toLowerCase()});};
+      img.src=url;
+    });};
+    var b64=function(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1]||'');};r.onerror=rej;r.readAsDataURL(blob);});};
+    var sending=false;
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(sending||!f.reportValidity())return;
+      var ep=f.getAttribute('data-endpoint');
+      if(!ep){say('試作のため、送信先はまだつながっていません。本番では、この内容と画像'+(files.length?'（'+files.length+'枚）':'')+'がGoogleドライブに保存され、担当に届きます。');return;}
+      var el=f.elements,label=btn.textContent;
+      sending=true;btn.disabled=true;btn.textContent='送信中…';say('送信しています。画像が多いと少し時間がかかります。');
+      Promise.all(files.map(function(x){return shrink(x).then(function(o){
+        if(o.blob.size>8*1024*1024){var er=new Error('「'+x.name+'」が大きすぎて送れません。JPEGで保存し直すか、外してください。');er.user=true;throw er;}
+        return b64(o.blob).then(function(d){return {name:o.name,type:o.type,data:d};});
+      });})).then(function(photos){
+        return fetch(ep,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({
+          kind:el.kind.value,company:el.company.value,name:el.name.value,email:el.email.value,tel:el.tel.value,
+          items:el.items.value,msg:el.msg.value,agree:el.agree.checked,website:el.website.value,photos:photos})});
+      }).then(function(r){return r.json();}).then(function(j){
+        if(!j.ok){var er=new Error(j.error||'送信に失敗しました。');er.user=true;throw er;}
+        f.reset();files.length=0;render();
+        say('仮申し込みを受け付けました（受付番号 '+j.id+'）。2営業日以内に担当からご連絡します。');
+      }).catch(function(err){
+        say(err&&err.user?err.message:'送信できませんでした。通信状況を確かめて、もう一度お試しください。',true);
+      }).then(function(){sending=false;btn.disabled=false;btn.textContent=label;});
+    });
+  }
+})();
+</script>
+</body>
+</html>
