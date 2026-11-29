@@ -33,26 +33,27 @@
   <section class="sec" style="padding-top:clamp(16px,3vw,32px)">
     <div class="sec-head"><span class="en">PLAN</span><h2>出品プラン（税込）</h2></div>
     <div class="plans">
-      <div class="plan reveal"><span class="en">FREE</span><div class="price">¥0<small>／月</small></div><ul><li>掲載 無制限</li><li>販売手数料 15%</li></ul><a class="btn btn-solid block" href="#apply">無料で申し込む</a></div>
-      <div class="plan rec reveal"><span class="badge shu">おすすめ</span><span class="en">STANDARD</span><div class="price">¥3,000<small>／月</small></div><ul><li>掲載 無制限</li><li>販売手数料 10%</li><li>写真撮影 1回</li><li>SNSでのご紹介 月1回</li></ul><a class="btn btn-solid block" href="https://buy.stripe.com/aFa6oJ1IycPAdTf2uZbQY05">カードで申し込む</a></div>
-      <div class="plan reveal"><span class="en">PREMIUM</span><div class="price">¥8,000<small>／月</small></div><ul><li>掲載 無制限</li><li>販売手数料 7%</li><li>写真撮影 無制限</li><li>SNSでのご紹介 月3回</li><li>インフルエンサー連携</li></ul><a class="btn btn-solid block" href="https://buy.stripe.com/aFadRbevk5n82ax8TnbQY06">カードで申し込む</a></div>
+      <div class="plan reveal"><span class="en">FREE</span><div class="price">¥0<small>／月</small></div><ul><li>掲載 無制限</li><li>販売手数料 15%</li></ul></div>
+      <div class="plan rec reveal"><span class="badge shu">おすすめ</span><span class="en">STANDARD</span><div class="price">¥3,000<small>／月</small></div><ul><li>掲載 無制限</li><li>販売手数料 10%</li><li>写真撮影 1回</li><li>SNSでのご紹介 月1回</li></ul></div>
+      <div class="plan reveal"><span class="en">PREMIUM</span><div class="price">¥8,000<small>／月</small></div><ul><li>掲載 無制限</li><li>販売手数料 7%</li><li>写真撮影 無制限</li><li>SNSでのご紹介 月3回</li><li>インフルエンサー連携</li></ul></div>
     </div>
     <p class="note" style="margin-top:16px">現在、酒類の出品はお受けしていません。静岡県内の生産者・事業者の方が対象です。対象外の品だった場合はご連絡のうえ、お支払い済みの料金は全額返金します。お申し込みのあと、2営業日以内に担当からご連絡します。</p>
+    <p style="text-align:center;margin-top:24px"><a class="btn btn-solid" href="#apply">出品を申し込む</a></p>
   </section>
   <section class="sec" style="padding-top:0">
     <div class="sec-head"><span class="en">FLOW</span><h2>出品までの流れ</h2></div>
     <ol class="steps">
-      <li><span class="num">01</span><b>お申し込み</b>FREEは下のフォームから、STANDARD・PREMIUMはカードで。</li>
+      <li><span class="num">01</span><b>お申し込み</b>下のフォームから。STANDARD・PREMIUMは続けてカードでお支払い。</li>
       <li><span class="num">02</span><b>ご連絡</b>2営業日以内にご連絡し、品とお話をうかがいます。</li>
       <li><span class="num">03</span><b>撮影・掲載準備</b>写真と紹介文を一緒につくります。</li>
       <li><span class="num">04</span><b>販売開始</b>注文が入ったら、ご自身で発送していただきます。</li>
     </ol>
   </section>
   <section class="sec" id="apply" style="padding-top:0;scroll-margin-top:80px">
-    <div class="sec-head"><span class="en">APPLY</span><h2>FREEプランのお申し込み・品の写真の送付</h2><p class="lead">FREEプランはこちらからお申し込みください。STANDARD・PREMIUMをカードでお申し込みいただいた方も、ここから品の写真を送れます。2営業日以内に担当からご連絡します。</p></div>
+    <div class="sec-head"><span class="en">APPLY</span><h2>出品のお申し込み</h2><p class="lead">プランを選んで、必要事項を入力してください。STANDARD・PREMIUMは、送信のあとにカードのお支払い画面へ進みます。2営業日以内に担当からご連絡します。</p></div>
     <form class="form" id="early-form" data-endpoint="https://script.google.com/macros/s/AKfycby_3R1FuM4x7MEMmgOjmGkQ_RfFb8kTzM0bKzdhrUJm3XwnIJw9EYhekpGtXxCWBgLX/exec">
       <div class="field"><label class="lbl" for="f-kind">お申し込みの内容<em>必須</em></label>
-        <select id="f-kind" name="kind"><option selected>EC出品 FREE</option><option>EC出品 STANDARD</option><option>EC出品 PREMIUM</option></select></div>
+        <select id="f-kind" name="kind"><option value="EC出品 FREE">FREE（月0円・販売手数料15%）</option><option value="EC出品 STANDARD" selected>STANDARD（月3,000円・販売手数料10%）</option><option value="EC出品 PREMIUM">PREMIUM（月8,000円・販売手数料7%）</option></select></div>
       <div class="field"><label class="lbl" for="f-company">会社名・屋号<em>必須</em></label><input id="f-company" required name="company" autocomplete="organization"></div>
       <div class="field"><label class="lbl" for="f-name">お名前<em>必須</em></label><input id="f-name" required name="name" autocomplete="name"></div>
       <div class="field"><label class="lbl" for="f-email">メールアドレス<em>必須</em></label><input id="f-email" required type="email" name="email" autocomplete="email"></div>
@@ -124,6 +125,7 @@
   var f=document.getElementById('early-form');
   if(f){
     var msgEl=document.getElementById('form-msg'),btn=f.querySelector('button[type=submit]');
+    var setBtn=function(){btn.textContent=/STANDARD|PREMIUM/.test(f.elements.kind.value)?'申し込んで、カードのお支払いへ進む':'申し込みを送る';};f.elements.kind.addEventListener('change',setBtn);setBtn();
     var say=function(t,bad){msgEl.textContent=t;msgEl.className='msg form-msg'+(bad?'':' ok');msgEl.hidden=false;};
     // 画像を長い辺2000pxまでのJPEGに縮小してから送る（ブラウザで読めない形式はそのまま）
     var shrink=function(file){return new Promise(function(res){
@@ -156,7 +158,9 @@
           items:el.items.value,msg:el.msg.value,agree:el.agree.checked,website:el.website.value,photos:photos})});
       }).then(function(r){return r.json();}).then(function(j){
         if(!j.ok){var er=new Error(j.error||'送信に失敗しました。');er.user=true;throw er;}
+        var pay={'EC出品 STANDARD':'https://buy.stripe.com/aFa6oJ1IycPAdTf2uZbQY05','EC出品 PREMIUM':'https://buy.stripe.com/aFadRbevk5n82ax8TnbQY06'}[el.kind.value],mail=el.email.value;
         f.reset();files.length=0;render();
+        if(pay){say('お申し込みを受け付けました（受付番号 '+j.id+'）。続けて、カードのお支払い画面へ移ります…');setTimeout(function(){location.href=pay+'?prefilled_email='+encodeURIComponent(mail)+'&client_reference_id='+String(j.id).replace(/[^A-Za-z0-9_-]/g,'_');},1200);return;}
         say('お申し込みを受け付けました（受付番号 '+j.id+'）。2営業日以内に担当からご連絡します。');
       }).catch(function(err){
         say(err&&err.user?err.message:'送信できませんでした。通信状況を確かめて、もう一度お試しください。',true);
