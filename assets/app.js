@@ -111,11 +111,18 @@
       '<h3>' + esc(m.name) + '</h3><div class="meta">' + esc(m.craft) + '／' + esc((C.regions[m.region] || {}).name) + '・' + esc(m.city) + '</div></div>' +
       '<p class="q">' + esc(m.quote) + '</p><span class="go"><span>商品 ' + n + '点</span><span>VIEW MORE →</span></span></a>';
   }
-  function itemsHTML(list) { return list.length ? list.map(card).join('') : '<p class="empty">条件に合う商品が見つかりませんでした。</p>'; }
+  var SOON = '<p class="empty">ただいま、最初の品々を選んでいます。<br>公開まで今しばらくお待ちください。</p>';
+  function itemsHTML(list) { return list.length ? list.map(card).join('') : C.products.length ? '<p class="empty">条件に合う商品が見つかりませんでした。</p>' : SOON; }
 
   /* ---------- トップ ---------- */
   function initTop() {
     var eat = $('#top-eat'), wear = $('#top-wear');
+    if (!C.products.length) {
+      // 公開前：品々は「準備中」の一文だけ、作り手の欄は出さない
+      if (eat) { var w = eat.closest('.wrap'); w.innerHTML = w.querySelector('.sec-head').outerHTML + '<div class="items">' + SOON + '</div>'; }
+      var ms = $('#top-makers'); if (ms) ms.closest('section').hidden = true;
+      return;
+    }
     var pick = function (g) { return C.products.filter(function (p) { return p.group === g && p.status !== 'sold'; }).slice(0, 3); };
     if (eat) eat.innerHTML = itemsHTML(pick('eat'));
     if (wear) wear.innerHTML = itemsHTML(pick('wear'));
@@ -125,6 +132,7 @@
   /* ---------- 商品一覧 ---------- */
   function initShop() {
     var grid = $('#shop-grid'); if (!grid) return;
+    if (!C.products.length) { ['.toolbar', '#f-group', '#f-cat', '#f-region', '#result-note'].forEach(function (q) { var e = $(q); if (e) e.hidden = true; }); grid.innerHTML = SOON; return; }
     var state = { q: '', group: param('group') || '', cat: param('cat') || '', region: param('region') || '', sort: 'pick' };
     function chips(el, label, items, key) {
       el.innerHTML = '<span class="lbl">' + label + '</span>' + [['', 'すべて']].concat(items).map(function (x) {
@@ -172,7 +180,7 @@
   }
 
   /* ---------- 作り手一覧 ---------- */
-  function initMakers() { var el = $('#makers-grid'); if (el) el.innerHTML = C.makers.map(makerCard).join(''); }
+  function initMakers() { var el = $('#makers-grid'); if (el) el.innerHTML = C.makers.length ? C.makers.map(makerCard).join('') : '<p class="empty">作り手のご紹介は、公開まで今しばらくお待ちください。</p>'; }
 
   /* ---------- 商品ページ ---------- */
   function initItem() {
