@@ -4,7 +4,7 @@
  * ・この「=」の右側は JSON の書き方で書いてください（キーも文字列も "ダブルクォート"、最後の要素のあとにカンマを付けない）。
  *   カード決済のサーバー（Google Apps Script）がこのファイルを読んで、価格を確かめています。
  * ・sample: true はサンプル。本番のカード決済（本番キー）では買えないようにしてあります。
- * ・いまは公開前のため makers / products は空です（見本は EC/catalog_samples.json に保管）。
+ * ・公開前のため、掲載は許可をもらった商品だけ（いまは伊豆ファン倶楽部ジェラート1点・status: soon で販売前）。見本は EC/catalog_samples.json に保管。
  * ・group：eat=食す / wear=纏う
  * ・region（旧国名）：izu=伊豆 / suruga=駿河 / totomi=遠江
  * ・status：on=販売中 / soon=準備中 / sold=売り切れ
@@ -55,6 +55,40 @@ window.CATALOG = {
     "着物リメイク服",
     "和の小物"
   ],
-  "makers": [],
-  "products": []
+  "makers": [
+    {
+      "id": "izu-fan-club",
+      "name": "伊豆ファン倶楽部",
+      "region": "izu",
+      "city": "伊豆各地",
+      "craft": "ジェラート",
+      "quote": "伊豆の魅力を、ひとさじに。",
+      "story": "三島の馬鈴薯、函南のマンゴー、熱海の塩、天城の本わさび、東伊豆のくろもじと熱海の椿油。伊豆の素材と、その土地の作り手と手を組んで、ジェラートに仕立てました。",
+      "photo": "image/izufan-gelato-1.jpg",
+      "pattern": "seigaiha"
+    }
+  ],
+  "products": [
+    {
+      "id": "izufan-gelato-5",
+      "maker": "izu-fan-club",
+      "group": "eat",
+      "category": "スイーツ",
+      "status": "soon",
+      "name": "伊豆ファン倶楽部ジェラート（5個・ギフトボックス入り）",
+      "price": 3500,
+      "unit": "5個・ギフトボックス入り",
+      "catch": "伊豆の素材を閉じ込めた5つの味。贈りものにも。",
+      "detail": "みしまコロッケ味（三島馬鈴薯 100%）、函南ダイヤマンゴー味（函南産マンゴー 100%）、熱海塩味（直火窯で焚いた熱海塩）、わさび味（天城の本わさび、三島の山本食品と共同）、椿＆くろもじ味（東伊豆くろもじ本舗のくろもじ、熱海サトウ椿の椿油）の5個入りです。冷凍便でお届けします。お届けまで1〜2週間ほどかかる場合があります。",
+      "ship": "冷凍",
+      "images": [
+        "image/izufan-gelato-1.jpg",
+        "image/izufan-gelato-2.jpg",
+        "image/izufan-gelato-3.jpg",
+        "image/izufan-gelato-4.jpg",
+        "image/izufan-gelato-5.jpg",
+        "image/izufan-gelato-6.jpg"
+      ]
+    }
+  ]
 };

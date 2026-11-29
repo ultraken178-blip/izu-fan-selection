@@ -124,8 +124,12 @@
       return;
     }
     var pick = function (g) { return C.products.filter(function (p) { return p.group === g && p.status !== 'sold'; }).slice(0, 3); };
-    if (eat) eat.innerHTML = itemsHTML(pick('eat'));
-    if (wear) wear.innerHTML = itemsHTML(pick('wear'));
+    [[eat, 'eat'], [wear, 'wear']].forEach(function (x) {
+      if (!x[0]) return;
+      var list = pick(x[1]);
+      x[0].innerHTML = list.length ? list.map(card).join('') : '<p class="empty">' + C.groups[x[1]].name + '品は、ただいま準備中です。</p>';
+      var more = x[0].parentNode.querySelector('.more'); if (more) more.hidden = !list.length;
+    });
     var mk = $('#top-makers'); if (mk) mk.innerHTML = C.makers.slice(0, 6).map(makerCard).join('');
   }
 
