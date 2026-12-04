@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#F4EEE3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho+B1:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261204b">
+<link rel="stylesheet" href="assets/style.css?v=20261205">
 </head>
 <body>
 <div class="sample-bar">ただいま公開準備中です。商品の販売はまだ始まっていません。</div>
@@ -32,10 +32,10 @@
 <div class="page-head"><span class="en">LISTING</span><h1>商品を出品する</h1><p>出品者さま向けのフォームです。<br>担当が内容を確かめてから、サイトに載せます。</p></div>
   <section class="sec" style="padding-top:clamp(16px,3vw,32px)">
     <div class="sell-ways">
-      <div><b>LINEから開く</b><p>担当からLINEでお送りした「出品用のリンク」を押すと、出品キーが入った状態でこのフォームが開きます。</p></div>
+      <div><b>リンクから開く</b><p>メールやLINEでお送りした「出品用のリンク」を押すと、出品キーが入った状態でこのフォームが開きます。</p></div>
       <div><b>入れるのは3つだけ</b><p>写真・商品名・販売価格を入れて送れば完了。説明文やカテゴリは、わかる範囲で大丈夫です。</p></div>
     </div>
-    <p class="note" style="max-width:760px;margin:0 auto 18px">出品キーは、出品のお申し込みのあとに担当からお知らせしています。わからないときは、まちプロの公式LINEでお気軽にお尋ねください。まだ出品者でない方は、<a href="join.html">出品のご案内</a>からお申し込みください。</p>
+    <p class="note" style="max-width:760px;margin:0 auto 18px">出品キーは、出品のお申し込みを運営が確かめたあと、メールでお知らせしています。わからないときは、まちプロの公式LINEでお気軽にお尋ねください。まだ出品者でない方は、<a href="join.html">出品のご案内</a>からお申し込みください。</p>
     <p class="note" style="max-width:760px;margin:0 auto 18px">出品した商品の売り切れ・一時停止・在庫・価格の変更は、<a href="manage.html">出品者の管理画面</a>からできます。</p>
     <form class="form" id="sell-form" data-endpoint="https://script.google.com/macros/s/AKfycbxg6iNWFrZCdZdwyvbJ46pFObkCMlNFdLEjkuC2Zvzq2sGRwvyRjoOYv5K5_EEY5Y0f7g/exec" novalidate>
       <div class="field"><label class="lbl" for="s-key">出品キー<em>必須</em></label><input id="s-key" name="key" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="例：AB3D5F7H9K">
@@ -59,6 +59,24 @@
       <div class="field"><label class="lbl" for="s-catch">ひとこと（商品一覧に出る短い説明）</label><input id="s-catch" name="catch" maxlength="60" placeholder="例：天城の沢で3年かけて育てた本わさび。"></div>
       <div class="field"><label class="lbl" for="s-detail">説明</label><textarea id="s-detail" name="detail" rows="6" maxlength="1500" placeholder="つくり方・こだわり・おすすめの食べ方など。食品は、原材料・アレルギー・賞味期限・保存方法もお書きください。"></textarea>
         <p class="note" style="margin:6px 0 0">書ききれないところは、担当が伺って一緒に整えます。</p></div>
+      <details class="rules">
+      <summary>出品ルール（出品できるもの・できないもの）</summary>
+      <div class="rules-body">
+        <p><b>出品できるもの</b>：静岡県内で、ご自身（自社）が作った・育てた・加工した品。</p>
+        <p><b>出品できないもの</b></p>
+        <ul>
+          <li>お酒（酒類）</li>
+          <li>中古品、ほかの方が作った品の転売</li>
+          <li>医薬品・医療機器、「病気が治る」「やせる」など効き目をうたう品</li>
+          <li>偽ブランド品、ほかの人の絵柄・キャラクター・写真を無断で使った品</li>
+          <li>生きもの、危険物、法律で扱いが決められている刃物・薬品など</li>
+          <li>必要な許可（食品の営業許可など）を受けずに作った食品</li>
+          <li>写真や説明が、実物と大きく違うもの</li>
+        </ul>
+        <p>出品された品は、<b>運営がすべて確かめてからサイトに載せます</b>。ルールに合わない品や、このお店に合わないと判断した品は、理由をお伝えしたうえで載せないことがあります。載せたあとでも、販売を止めることがあります。</p>
+      </div>
+    </details>
+      <div class="field"><label class="agree"><input type="checkbox" id="s-agree"> <span>出品ルールを守っている品です</span></label></div>
       <p class="vh" aria-hidden="true"><label>空欄のままにしてください<input name="website" tabindex="-1" autocomplete="off"></label></p>
       <button class="btn btn-solid block" type="submit">出品を申し込む</button>
       <p class="msg form-msg" id="s-msg" hidden></p>
@@ -155,6 +173,7 @@
     if(!files.length){say('写真を1枚以上選んでください。',true);return;}
     if(!el.name.value.trim()){say('商品名を入れてください。',true);el.name.focus();return;}
     if(!/^\d{1,7}$/.test(price)||Number(price)<50||Number(price)>1000000){say('販売価格は50〜1,000,000円の数字で入れてください。',true);el.price.focus();return;}
+    var ag=document.getElementById('s-agree');if(!ag.checked){say('出品ルールを確かめて、「出品ルールを守っている品です」にチェックを入れてください。',true);ag.focus();return;}
     var ep=f.getAttribute('data-endpoint'),label=btn.textContent;
     sending=true;btn.disabled=true;btn.textContent='送信中…';say('送信しています。少しお待ちください。');
     Promise.all(files.map(function(file){return shrink(file).then(function(b){

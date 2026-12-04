@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F4EEE3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho+B1:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261204b">
+<link rel="stylesheet" href="assets/style.css?v=20261205">
 </head>
 <body>
 <div class="sample-bar">ただいま公開準備中です。商品の販売はまだ始まっていません。</div>
@@ -38,6 +38,23 @@
       <div class="plan reveal"><span class="en">PREMIUM</span><div class="price">¥8,000<small>／月</small></div><ul><li>掲載 無制限</li><li>販売手数料 7%</li><li>写真撮影 無制限</li><li>SNSでのご紹介 月3回</li><li>インフルエンサー連携</li></ul></div>
     </div>
     <p class="note" style="margin-top:16px">現在、酒類の出品はお受けしていません。静岡県内の生産者・事業者の方が対象です。対象外の品だった場合はご連絡のうえ、お支払い済みの料金は全額返金します。お申し込みのあと、2営業日以内に担当からご連絡します。</p>
+    <details class="rules" style="margin-top:20px">
+      <summary>出品ルール（出品できるもの・できないもの）</summary>
+      <div class="rules-body">
+        <p><b>出品できるもの</b>：静岡県内で、ご自身（自社）が作った・育てた・加工した品。</p>
+        <p><b>出品できないもの</b></p>
+        <ul>
+          <li>お酒（酒類）</li>
+          <li>中古品、ほかの方が作った品の転売</li>
+          <li>医薬品・医療機器、「病気が治る」「やせる」など効き目をうたう品</li>
+          <li>偽ブランド品、ほかの人の絵柄・キャラクター・写真を無断で使った品</li>
+          <li>生きもの、危険物、法律で扱いが決められている刃物・薬品など</li>
+          <li>必要な許可（食品の営業許可など）を受けずに作った食品</li>
+          <li>写真や説明が、実物と大きく違うもの</li>
+        </ul>
+        <p>出品された品は、<b>運営がすべて確かめてからサイトに載せます</b>。ルールに合わない品や、このお店に合わないと判断した品は、理由をお伝えしたうえで載せないことがあります。載せたあとでも、販売を止めることがあります。</p>
+      </div>
+    </details>
     <p style="text-align:center;margin-top:24px"><a class="btn btn-solid" href="#apply">出品を申し込む</a></p>
     <p class="note" style="text-align:center;margin-top:12px">すでに出品している方は、<a href="sell.html">商品の出品フォーム</a>から新しい商品を出品できます。</p>
   </section>
@@ -45,9 +62,9 @@
     <div class="sec-head"><span class="en">FLOW</span><h2>出品までの流れ</h2></div>
     <ol class="steps">
       <li><span class="num">01</span><b>お申し込み</b>下のフォームから。STANDARD・PREMIUMは続けてカードでお支払い。</li>
-      <li><span class="num">02</span><b>ご連絡</b>2営業日以内にご連絡し、品とお話をうかがいます。</li>
-      <li><span class="num">03</span><b>撮影・掲載準備</b>写真と紹介文を一緒につくります。</li>
-      <li><span class="num">04</span><b>販売開始</b>注文が入ったら、ご自身で発送していただきます。</li>
+      <li><span class="num">02</span><b>運営が確認</b>2営業日以内に内容を確かめ、出品用のリンクをメールでお送りします。</li>
+      <li><span class="num">03</span><b>ご自身で出品</b>写真・商品名・価格を入れて送るだけ。STANDARD・PREMIUMは、撮影や紹介文づくりもお手伝いします。</li>
+      <li><span class="num">04</span><b>確認して掲載</b>運営が品を確かめてから載せます。注文が入ったら、ご自身で発送していただきます。</li>
     </ol>
     <div class="payout reveal" style="margin-top:28px;background:var(--paper);padding:24px 26px;border-top:3px solid var(--line)">
       <h3 style="margin:0 0 10px;font-size:17px;letter-spacing:.08em">売上のお支払い</h3>
@@ -87,7 +104,7 @@
         <p class="note" id="ec-photo-note" aria-live="polite" style="margin:0"></p>
       </div>
       <div class="field"><label class="lbl" for="f-msg">ひとこと（お店のURL・ご質問など）</label><textarea id="f-msg" name="msg" rows="4"></textarea></div>
-      <div class="field"><label class="agree"><input type="checkbox" name="agree" required> <span>出品規約とプライバシーポリシーに同意します（正式な規約は、販売開始までにこのサイトに掲載します）</span></label></div>
+      <div class="field"><label class="agree"><input type="checkbox" name="agree" required> <span>出品ルール・出品規約とプライバシーポリシーに同意します（正式な規約は、販売開始までにこのサイトに掲載します）</span></label></div>
       <p class="vh" aria-hidden="true"><label>空欄のままにしてください<input name="website" tabindex="-1" autocomplete="off"></label></p>
       <button class="btn btn-solid block" type="submit">申し込みを送る</button>
       <p class="msg form-msg" id="form-msg" hidden></p>

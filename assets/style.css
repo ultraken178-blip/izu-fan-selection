@@ -421,3 +421,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .mi-form .btn{justify-self:start}
 .linkish{background:none;border:0;padding:0;color:var(--ai);text-decoration:underline;cursor:pointer;font-size:inherit}
 @media (max-width:480px){.mi-head img,.mi-noimg{width:76px;height:96px}.mng-top .btn{width:100%}}
+
+/* 出品ルール */
+.rules{background:var(--paper);border-top:3px solid var(--line);max-width:760px;margin-left:auto;margin-right:auto}
+.rules summary{cursor:pointer;padding:16px 22px;font-weight:700;letter-spacing:.06em;font-size:15px}
+.rules-body{padding:0 22px 18px;font-size:14px;line-height:1.9}
+.rules-body p{margin:0 0 8px}
+.rules-body ul{margin:0 0 12px;padding-left:1.3em}
