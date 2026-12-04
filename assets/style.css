@@ -387,3 +387,37 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .takehome small{opacity:.75}
 @media (max-width:420px){.takehome ul{grid-template-columns:1fr}.takehome li{flex-direction:row;justify-content:space-between;align-items:center}}
 .form .ship-opts input[type=radio]{width:18px;height:18px;min-height:0;padding:0;margin:0;accent-color:var(--ai)}
+/* 出品者の管理画面（manage.html） */
+.mng{max-width:860px;margin:0 auto}
+.mng-top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--paper);padding:18px 20px;border-top:3px solid var(--ai)}
+.mng-top b{font-family:var(--f-min);font-size:18px;letter-spacing:.08em;display:block}
+.mng-top span{font-size:13px;color:var(--usuzumi)}
+.mng-h{font-size:18px;margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.mng-pending{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mng-pending li{background:var(--paper);padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px}
+.mng-pending small{color:var(--usuzumi);font-size:12px;width:100%}
+.mng-items{display:grid;gap:16px;margin-top:14px}
+.mng-item{background:var(--paper);padding:16px;border:1px solid var(--line);transition:opacity .2s}
+.mng-item.is-busy{opacity:.55}
+.mi-head{display:flex;gap:14px;align-items:flex-start}
+.mi-head img,.mi-noimg{width:96px;height:120px;object-fit:cover;flex:none;background:var(--kinari)}
+.mi-body{min-width:0}
+.mi-body h3{font-size:16px;margin:4px 0 2px}
+.mi-price{margin:0;font-family:var(--f-min);font-size:17px}
+.mi-price small{font-size:11px;margin-left:2px}
+.mi-left{margin:2px 0 0;font-size:13px;color:var(--usuzumi)}
+.mi-left b{color:var(--sumi);font-size:16px}
+.mi-st{display:inline-block;font-size:11px;letter-spacing:.12em;padding:1px 10px;border:1px solid currentColor}
+.st-on{color:var(--matcha)}.st-soon{color:var(--usuzumi)}.st-sold{color:var(--shu)}
+.mi-acts,.mi-left-edit{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:flex-end}
+.mng-item .btn{min-height:44px;padding:0 18px;font-size:13px;letter-spacing:.08em}
+.mi-left-edit label{display:flex;flex-direction:column;font-size:12px;letter-spacing:.08em;gap:4px}
+.mi-left-edit input{width:120px;border:1px solid var(--line);background:#fff;padding:8px 10px;min-height:44px}
+.mi-change{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.mi-change summary{cursor:pointer;font-size:13px;color:var(--ai);letter-spacing:.06em}
+.mi-form{display:grid;gap:10px;margin-top:12px}
+.mi-form label{display:flex;flex-direction:column;font-size:12px;letter-spacing:.08em;gap:4px}
+.mi-form input,.mi-form textarea{width:100%;border:1px solid var(--line);background:#fff;padding:10px 12px;min-height:44px}
+.mi-form .btn{justify-self:start}
+.linkish{background:none;border:0;padding:0;color:var(--ai);text-decoration:underline;cursor:pointer;font-size:inherit}
+@media (max-width:480px){.mi-head img,.mi-noimg{width:76px;height:96px}.mng-top .btn{width:100%}}
