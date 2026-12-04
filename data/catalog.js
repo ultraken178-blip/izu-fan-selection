@@ -66,6 +66,18 @@ window.CATALOG = {
       "story": "三島の馬鈴薯、函南のマンゴー、熱海の塩、天城の本わさび、東伊豆のくろもじと熱海の椿油。伊豆の素材と、その土地の作り手と手を組んで、ジェラートに仕立てました。",
       "photo": "image/izufan-gelato-1.jpg",
       "pattern": "seigaiha"
+    },
+    {
+      "id": "m-20261130-2ea7",
+      "name": "テスト",
+      "region": "izu",
+      "city": "",
+      "craft": "",
+      "quote": "",
+      "story": "",
+      "photo": "",
+      "pattern": "seigaiha",
+      "joinNo": "20261130-014856-2ea7"
     }
   ],
   "products": [
