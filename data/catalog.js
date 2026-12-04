@@ -89,22 +89,6 @@ window.CATALOG = {
         "image/izufan-gelato-5.jpg",
         "image/izufan-gelato-6.jpg"
       ]
-    },
-    {
-      "id": "izu-fan-club-w261204205503d3",
-      "maker": "izu-fan-club",
-      "group": "wear",
-      "category": "着物リメイク服",
-      "status": "on",
-      "name": "テスト商品",
-      "price": 1000,
-      "unit": "Mサイズ",
-      "catch": "島田の着物",
-      "detail": "着物",
-      "ship": "常温",
-      "images": [
-        "image/items/izu-fan-club-w261204205503d3-1.jpg"
-      ]
     }
   ]
 };
