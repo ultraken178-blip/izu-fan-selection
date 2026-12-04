@@ -428,3 +428,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .rules-body{padding:0 22px 18px;font-size:14px;line-height:1.9}
 .rules-body p{margin:0 0 8px}
 .rules-body ul{margin:0 0 12px;padding-left:1.3em}
+
+/* 管理画面：注文 */
+.mng-orders{display:grid;gap:14px;margin:12px 0 32px}
+.mng-order{background:var(--paper);border-top:3px solid var(--line);padding:16px 18px;min-width:0}
+.mo-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.mo-test{font-size:12px;color:var(--shu,#b5452b);border:1px solid currentColor;padding:0 6px}
+.mo-items{white-space:pre-line;margin:0 0 4px;line-height:1.8}
+.mo-sum{font-size:14px;margin:0 0 10px}
+.mo-due{font-weight:700;margin:0 0 8px}
+.mo-to{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 12px;font-size:14px}
+.mo-to dt{font-weight:700}.mo-to dd{margin:0;overflow-wrap:anywhere}
+.mi-st.st-done{background:var(--line)}
+#orders{scroll-margin-top:90px}

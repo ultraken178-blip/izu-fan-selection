@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F4EEE3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho+B1:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261205">
+<link rel="stylesheet" href="assets/style.css?v=20261205b">
 </head>
 <body>
 <div class="sample-bar">ただいま公開準備中です。商品の販売はまだ始まっていません。</div>
@@ -33,17 +33,17 @@
   <div class="doc">
     <p class="draft">販売開始前の案です。送料や返品の決まりは、正式な販売開始までに確定します。</p>
     <h2>ご注文の流れ</h2>
-    <ol><li>品を選んで「カートに入れる」を押します。</li><li>カートで「カードでお支払いへ進む」を押すと、決済サービスStripeの画面に移ります。</li><li>お届け先・メールアドレス・カード番号を入れて、お支払いを済ませます。</li><li>Stripeから領収書のメールが届きます。品は作り手から直接発送します。</li></ol>
+    <ol><li>品を選んで「カートに入れる」を押します。</li><li>カートで「カードでお支払いへ進む」を押すと、決済サービスStripeの画面に移ります。</li><li>お届け先・メールアドレス・カード番号を入れて、ご注文を送ります。この時点では請求されません（カードの枠を一時的に押さえます）。</li><li>それぞれの作り手が2日以内にご注文を確かめます。お受けできた品の分だけを請求し、メールでお知らせします。</li><li>品は作り手から直接発送します。発送したら、追跡番号をメールでお知らせします。</li></ol>
     <p>会員登録はいりません。</p>
     <h2>お支払い</h2>
-    <p>クレジットカード（Visa・Mastercard・JCB・American Expressなど）、Apple Pay、Google Payでお支払いいただけます。お支払いはご注文時に確定します。カード番号はStripeが管理し、当店には届きません。</p>
+    <p>クレジットカード（Visa・Mastercard・JCB・American Expressなど）、Apple Pay、Google Payでお支払いいただけます。ご注文の時点ではカードの枠を押さえるだけで、作り手がご注文をお受けした時点で、その品と送料の分だけを請求します。お受けできなかった品は請求しません（押さえた枠は取り消します。カード会社によっては、枠が戻るまで数日かかります）。カード番号はStripeが管理し、当店には届きません。</p>
     <h2 id="shipping">送料とお届け</h2>
     <p>品は作り手がそれぞれ発送するため、<b>作り手ごとに送料がかかります</b>。複数の作り手の品をご注文いただいた場合は、別々に届きます。</p>
     <table><tbody>
       <tr><th>送料</th><td>作り手1件ごとに880円（全国一律・税込）</td></tr>
       <tr><th>クール便</th><td>冷蔵・冷凍の品を含む場合は、その作り手の送料に330円を加えます</td></tr>
       <tr><th>送料無料</th><td>同じ作り手の品を11,000円（税込）以上お買い上げの場合、その作り手の分は無料</td></tr>
-      <tr><th>発送の目安</th><td>ご注文から5営業日以内に発送します。受注生産の品は、商品ページに記載の日数で発送します</td></tr>
+      <tr><th>発送の目安</th><td>ご注文が確定してから5営業日以内に発送します。受注生産の品は、商品ページに記載の日数で発送します</td></tr>
       <tr><th>お届け先</th><td>日本国内のみ</td></tr>
     </tbody></table>
     <h2 id="return">返品・交換</h2>
@@ -69,7 +69,7 @@
   <div class="wrap copy"><span>© <span id="year">2026</span> MACHI NO PRODUCERS Inc.</span><span>SHIZUOKA ・ IZU ・ SURUGA ・ TOTOMI</span></div>
 </footer>
 <script src="data/catalog.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=20261205b"></script>
 
 </body>
 </html>

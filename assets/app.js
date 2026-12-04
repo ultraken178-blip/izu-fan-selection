@@ -271,7 +271,7 @@
         '<div class="row total"><span>お支払い合計（税込）</span><b>¥' + yen(sub + sh.total) + '</b></div>' +
         '<button type="button" class="btn btn-shu block" id="checkout">カードでお支払いへ進む</button>' +
         (msg ? '<p class="msg" role="alert">' + esc(msg) + '</p>' : '') +
-        '<p class="note" style="margin-top:12px">お届け先とカード番号は、次の画面（決済サービスStripeの画面）で入力します。カード番号は当店には届きません。</p>' +
+        '<p class="note" style="margin-top:12px">お届け先とカード番号は、次の画面（決済サービスStripeの画面）で入力します。カード番号は当店には届きません。<br>ご注文の時点では請求されません。作り手が2日以内にご注文を確かめ、お受けできた品の分だけを請求します。</p>' +
         '<div class="cards"><span>VISA</span><span>Mastercard</span><span>JCB</span><span>AMEX</span><span>Apple Pay</span><span>Google Pay</span></div>' +
         '<p class="note" style="margin-top:12px">' + esc(C.shipping.note) + '</p></aside>';
       paintAll(root);
@@ -308,7 +308,7 @@
   function initThanks() {
     var root = $('#thanks'); if (!root) return;
     var sid = param('session_id');
-    var fallback = 'お支払いが済んでいれば、Stripeから確認のメールが届きます。ご不明な点はお問い合わせください。';
+    var fallback = 'ご注文を受け付けていれば、確認のメールが届きます。ご不明な点はお問い合わせください。';
     if (!sid || !/^cs_[A-Za-z0-9_]+$/.test(sid)) { root.innerHTML = '<p class="msg">ご注文の情報が見つかりませんでした。' + fallback + '</p>'; return; }
     root.innerHTML = '<p class="note">ご注文を確認しています…</p>';
     fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'confirm', session_id: sid }) })
@@ -319,10 +319,11 @@
         var done = []; try { done = JSON.parse(localStorage.getItem('smk-done') || '[]'); } catch (e) {}
         if (done.indexOf(sid) < 0) { cart.clear(); done.push(sid); try { localStorage.setItem('smk-done', JSON.stringify(done.slice(-20))); } catch (e) {} }
         var o = j.order || {};
-        root.innerHTML = '<p class="msg ok">お支払いが完了しました。ご注文番号：' + esc(o.number || '') + '</p>' +
+        root.innerHTML = '<p class="msg ok">ご注文を受け付けました。ご注文番号：' + esc(o.number || '') + '</p>' +
           '<table><tbody>' + (o.items || []).map(function (i) { return '<tr><th>' + esc(i.name) + '</th><td>' + esc(i.n) + '点　¥' + yen(i.amount) + '</td></tr>'; }).join('') +
-          '<tr><th>送料</th><td>¥' + yen(o.shipping || 0) + '</td></tr><tr><th>お支払い合計</th><td><b>¥' + yen(o.total || 0) + '</b></td></tr></tbody></table>' +
-          '<p>ご入力のメールアドレスに、Stripeから領収書をお送りします。商品は作り手から直接、ご注文から5営業日以内を目安に発送します（作り手ごとに別々に届きます）。</p>';
+          '<tr><th>送料</th><td>¥' + yen(o.shipping || 0) + '</td></tr><tr><th>お支払い予定の合計</th><td><b>¥' + yen(o.total || 0) + '</b></td></tr></tbody></table>' +
+          '<p><b>まだ請求はしていません。</b>いまはカードの枠を一時的に押さえているだけです。それぞれの作り手が2日以内にご注文を確かめ、お受けできた品の分だけを請求して、ご入力のメールアドレスにお知らせします。</p>' +
+          '<p>確定した品は、作り手から直接発送します（作り手ごとに別々に届きます）。発送したら、追跡番号をメールでお知らせします。</p>';
       })
       .catch(function (err) {
         root.innerHTML = '<p class="msg">' + esc(err && err.user && err.message ? err.message : 'ご注文の確認ができませんでした。') + fallback + '</p>';

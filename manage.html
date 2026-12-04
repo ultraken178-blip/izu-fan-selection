@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#F4EEE3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho+B1:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261205">
+<link rel="stylesheet" href="assets/style.css?v=20261205b">
 </head>
 <body>
 <div class="sample-bar">ただいま公開準備中です。商品の販売はまだ始まっていません。</div>
@@ -33,7 +33,7 @@
   <section class="sec mng" style="padding-top:clamp(16px,3vw,32px)">
     <form class="form mng-login" id="m-login" novalidate hidden>
       <div class="field"><label class="lbl" for="m-key">出品キー</label><input id="m-key" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="例：AB3D5F7H9K">
-        <p class="note" style="margin:8px 0 0">担当からLINEでお送りしたリンクから開くと、出品キーは自動で入ります。</p></div>
+        <p class="note" style="margin:8px 0 0">メールやLINEでお送りしたリンクから開くと、出品キーは自動で入ります。</p></div>
       <button class="btn btn-solid block" type="submit">管理画面を開く</button>
       <p class="msg form-msg" id="m-login-msg" hidden></p>
     </form>
@@ -47,6 +47,10 @@
         <h2 class="mng-h">確認待ち</h2>
         <ul class="mng-pending" id="m-pending"></ul>
       </div>
+      <h2 class="mng-h" id="orders">注文</h2>
+      <p class="note">ご注文が入ったら、<b>2日以内</b>に「承認する」か「お断りする」を押してください（過ぎると自動でお断り扱いになります）。お客さまのカードは仮押さえで、注文に入っている作り手全員の返事がそろうと、承認された分だけ請求が確定し、お届け先が表示されます。</p>
+      <div class="mng-orders" id="m-orders"></div>
+      <p class="note" id="m-orders-empty" hidden>まだ注文はありません。</p>
       <h2 class="mng-h">出品中の商品</h2>
       <p class="note">変更はサイトに1〜2分で反映されます。「残りの数」は、このサイトで売る分の数です（店頭と分けて決めてください）。空にすると数の上限はありません。</p>
       <div class="mng-items" id="m-items"></div>
@@ -71,7 +75,7 @@
   <div class="wrap copy"><span>© <span id="year">2026</span> MACHI NO PRODUCERS Inc.</span><span>SHIZUOKA ・ IZU ・ SURUGA ・ TOTOMI</span></div>
 </footer>
 <script src="data/catalog.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=20261205b"></script>
 <script>
 (function(){
   var EP='https://script.google.com/macros/s/AKfycbxg6iNWFrZCdZdwyvbJ46pFObkCMlNFdLEjkuC2Zvzq2sGRwvyRjoOYv5K5_EEY5Y0f7g/exec';
@@ -135,6 +139,39 @@
     });
   };
   var busy=function(card,on){Array.prototype.forEach.call(card.querySelectorAll('button,input,textarea'),function(x){x.disabled=on;});card.classList.toggle('is-busy',on);};
+  var OST={'承認待ち':'st-soon','承認':'st-soon','発送待ち':'st-on','発送済み':'st-done','お断り':'st-sold','期限切れ':'st-sold','キャンセル':'st-sold'};
+  var when=function(ms){var d=new Date(ms);return (d.getMonth()+1)+'月'+d.getDate()+'日 '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2);};
+  var renderOrders=function(list){
+    var box=$('m-orders');box.textContent='';$('m-orders-empty').hidden=list.length>0;
+    list.forEach(function(o){
+      var card=document.createElement('article');card.className='mng-order';
+      var body='';
+      if(o.state==='承認待ち')body='<p class="mo-due">'+when(o.due)+' までにお返事ください</p><div class="mi-acts"><button type="button" class="btn btn-solid" data-op="approve">承認する（お受けする）</button><button type="button" class="btn" data-op="decline">お断りする</button></div>';
+      else if(o.state==='承認')body='<p class="note" style="margin:0">承認しました。ほかの作り手の返事を待っています。そろうと請求が確定し、お届け先が表示されます。</p>';
+      else if(o.state==='発送待ち')body=(o.to?'<dl class="mo-to"><dt>お届け先</dt><dd>'+esc(o.to.address)+'</dd><dt>お名前</dt><dd>'+esc(o.to.name)+' 様</dd><dt>電話</dt><dd>'+esc(o.to.phone)+'</dd></dl>':'')+
+        '<div class="mi-left-edit"><label>運送会社と追跡番号<input type="text" maxlength="80" placeholder="例：ヤマト 1234-5678-9012"></label><button type="button" class="btn btn-solid" data-op="ship">発送しました</button></div>';
+      else if(o.state==='発送済み')body='<p class="note" style="margin:0">発送済み（'+esc(o.tracking)+'）</p>';
+      else body='<p class="note" style="margin:0">'+(o.state==='期限切れ'?'返事の期限を過ぎたため、お断り扱いになりました。':'この注文はお受けしていません。')+'お客さまには請求されず、在庫は元に戻りました。</p>';
+      card.innerHTML='<div class="mo-head"><span class="mi-st '+(OST[o.state]||'st-soon')+'">'+esc(o.state==='承認'?'承認済み（確定待ち）':o.state)+'</span><b>'+esc(o.no)+'</b>'+(o.test?'<small class="mo-test">テスト</small>':'')+'</div>'+
+        '<p class="mo-items">'+esc(o.items)+'</p><p class="mo-sum">商品合計 '+yen(o.sub)+'　送料 '+yen(o.ship)+'</p>'+body;
+      card.addEventListener('click',function(e){
+        var b=e.target.closest('button[data-op]');if(!b)return;
+        var op=b.getAttribute('data-op'),q={action:'order',no:o.no,op:op};
+        if(op==='decline'&&!b.dataset.sure){b.dataset.sure='1';b.textContent='もう一度押すとお断りします';setTimeout(function(){delete b.dataset.sure;b.textContent='お断りする';},4000);return;}
+        if(op==='ship'){q.tracking=card.querySelector('input').value.trim();if(!q.tracking){say('運送会社と追跡番号を入れてください。');return;}}
+        busy(card,true);
+        call(q).then(function(j){busy(card,false);
+          if(!j.ok){say(j.error||'うまくいきませんでした。');return;}
+          renderOrders(j.orders||[]);say({approve:'承認しました。',decline:'お断りしました。お客さまには請求されません。',ship:'「発送しました」にしました。お客さまに追跡番号をお知らせしました。'}[op],true);
+        });
+      });
+      box.appendChild(card);
+    });
+  };
+  var loadOrders=function(){call({action:'orders'}).then(function(j){
+    if(!j.ok){$('m-orders-empty').hidden=false;$('m-orders-empty').textContent=j.shop?(j.error||'注文を読み込めませんでした。'):'注文の受け付けは、まだ始まっていません。';return;}
+    renderOrders(j.orders||[]);if(location.hash==='#orders')$('orders').scrollIntoView();
+  });};
   var load=function(){
     call({action:'my'}).then(function(j){
       if(!j.ok){showLogin(j.error);return;}
@@ -144,7 +181,7 @@
       var pl=$('m-pending');pl.textContent='';
       (j.pending||[]).forEach(function(p){var li=document.createElement('li');li.innerHTML='<span class="mi-st st-soon">'+esc(p.state)+'</span><b>'+esc(p.name)+'</b>'+(p.price?' '+yen(p.price):'')+'<small>'+esc(p.kind)+'・'+esc(p.no)+'</small>';pl.appendChild(li);});
       $('m-pending-box').hidden=!(j.pending||[]).length;
-      items=j.items||[];render();
+      items=j.items||[];render();loadOrders();
     });
   };
   $('m-login').addEventListener('submit',function(e){e.preventDefault();key=$('m-key').value.trim().toUpperCase();if(!key)return;try{localStorage.setItem(KEY,key);}catch(x){}$('m-login').hidden=true;$('m-loading').hidden=false;load();});
