@@ -367,3 +367,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .bankset{border:1px solid var(--line);padding:14px 18px 16px;margin:4px 0 18px;min-width:0}
 .bankset legend{font-weight:700;padding:0 8px;letter-spacing:.06em}
 .bankset legend small{display:block;font-weight:400;font-size:12px;opacity:.75;letter-spacing:0}
+
+/* ---------- 出品フォーム（sell.html） ---------- */
+.sell-ways{max-width:760px;margin:0 auto 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sell-ways>div{background:var(--paper);padding:16px 20px;border-top:3px solid var(--ai)}
+.sell-ways>div+div{border-top-color:#06C755}
+.sell-ways b{font-family:var(--f-min);letter-spacing:.1em}
+.sell-ways p{margin:6px 0 0;font-size:13px;line-height:1.9}
+@media (max-width:560px){.sell-ways{grid-template-columns:1fr}}
+.form .remember{margin-top:8px;font-size:13px}
+.ship-opts{border:0;padding:0;margin:0 0 22px;min-width:0}
+.ship-opts legend{padding:0}
+.ship-opts label{display:inline-flex;align-items:center;gap:8px;margin:4px 22px 0 0;font-size:15px;cursor:pointer}
+.takehome{margin-top:12px;background:#fff;border:1px solid var(--line);padding:14px 16px;font-size:13px;line-height:1.8}
+.takehome ul{list-style:none;margin:8px 0 6px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.takehome li{border:1px solid var(--line);padding:8px 10px;display:flex;flex-direction:column}
+.takehome li span{font-size:11px;letter-spacing:.06em;opacity:.8}
+.takehome li b{font-size:17px;color:var(--ai)}
+.takehome small{opacity:.75}
+@media (max-width:420px){.takehome ul{grid-template-columns:1fr}.takehome li{flex-direction:row;justify-content:space-between;align-items:center}}
+.form .ship-opts input[type=radio]{width:18px;height:18px;min-height:0;padding:0;margin:0;accent-color:var(--ai)}
