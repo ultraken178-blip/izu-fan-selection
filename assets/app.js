@@ -105,11 +105,24 @@
       '<h3>' + esc(p.name) + '</h3><div class="by">' + esc(m.name) + '</div>' +
       '<div class="price">¥' + yen(p.price) + '<small>税込</small></div></a>';
   }
-  function makerCard(m) {
+  /* 作り手のバナー（写真の上に、ひとこと・名前・ローマ字を重ねる。クリックで作り手のページへ） */
+  function makerLines(m) {
+    var k = Array.isArray(m.kicker) ? m.kicker.filter(function (x) { return typeof x === 'string' && x; }) : [];
+    if (k.length) return k.slice(0, 2);
+    var r = (C.regions[m.region] || {}).name || '';
+    return [m.craft, r + (m.city ? '・' + m.city : '')].filter(function (x) { return x; });
+  }
+  function bannerInner(m, eager) {
+    var img = m.cover || m.photo;
+    return '<div class="mk-img">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(m.name) + '"' + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + '>' : fabric(m.pattern, 'ai', '')) + '</div>' +
+      '<div class="mk-txt"><p class="mk-kick">' + makerLines(m).map(esc).join('<br>') + '</p>' +
+      '<' + (eager ? 'h1' : 'h3') + ' class="mk-name">' + esc(m.name) + '</' + (eager ? 'h1' : 'h3') + '>' +
+      (m.en ? '<span class="mk-en">' + esc(m.en) + '</span>' : '') + '</div>';
+  }
+  function makerBanner(m) {
     var n = C.products.filter(function (p) { return p.maker === m.id; }).length;
-    return '<a class="maker-card reveal" href="' + href('maker', m.id) + '"><div><div class="face">' + face(m) + '</div>' +
-      '<h3>' + esc(m.name) + '</h3><div class="meta">' + esc(m.craft) + '／' + esc((C.regions[m.region] || {}).name) + '・' + esc(m.city) + '</div></div>' +
-      '<p class="q">' + esc(m.quote) + '</p><span class="go"><span>商品 ' + n + '点</span><span>VIEW MORE →</span></span></a>';
+    return '<a class="mk-card reveal" href="' + href('maker', m.id) + '"><div class="mk-banner">' + bannerInner(m) + '</div>' +
+      '<div class="mk-meta"><span>' + esc(m.quote || m.craft || '') + '</span><span class="go">' + (n ? '商品 ' + n + '点　' : '') + 'VIEW →</span></div></a>';
   }
   var SOON = '<p class="empty">ただいま、最初の品々を選んでいます。<br>公開まで今しばらくお待ちください。</p>';
   function itemsHTML(list) { return list.length ? list.map(card).join('') : C.products.length ? '<p class="empty">条件に合う商品が見つかりませんでした。</p>' : SOON; }
@@ -130,7 +143,7 @@
       x[0].innerHTML = list.length ? list.map(card).join('') : '<p class="empty">' + C.groups[x[1]].name + '品は、ただいま準備中です。</p>';
       var more = x[0].parentNode.querySelector('.more'); if (more) more.hidden = !list.length;
     });
-    var mk = $('#top-makers'); if (mk) mk.innerHTML = C.makers.slice(0, 6).map(makerCard).join('');
+    var mk = $('#top-makers'); if (mk) mk.innerHTML = C.makers.slice(0, 6).map(makerBanner).join('');
   }
 
   /* ---------- 商品一覧 ---------- */
@@ -184,7 +197,7 @@
   }
 
   /* ---------- 作り手一覧 ---------- */
-  function initMakers() { var el = $('#makers-grid'); if (el) el.innerHTML = C.makers.length ? C.makers.map(makerCard).join('') : '<p class="empty">作り手のご紹介は、公開まで今しばらくお待ちください。</p>'; }
+  function initMakers() { var el = $('#makers-grid'); if (el) el.innerHTML = C.makers.length ? C.makers.map(makerBanner).join('') : '<p class="empty">作り手のご紹介は、公開まで今しばらくお待ちください。</p>'; }
 
   /* ---------- 商品ページ ---------- */
   function initItem() {
@@ -235,7 +248,9 @@
     if (rel && more.length) rel.innerHTML = '<div class="cat-title"><h3>あわせて見たい</h3><span class="en">YOU MAY ALSO LIKE</span></div><div class="items">' + more.slice(0, 3).map(card).join('') + '</div>';
   }
 
-  /* ---------- 作り手ページ ---------- */
+  /* ---------- 作り手ページ（ブランドヒストリー・想い・品） ---------- */
+  function paras(t) { return String(t || '').split(/\n+/).filter(function (x) { return x.trim(); }).map(function (x) { return '<p>' + esc(x) + '</p>'; }).join(''); }
+  function mkHead(en, ja) { return '<div class="mk-head"><span class="en">' + en + '</span><h2>' + ja + '</h2></div>'; }
   function initMaker() {
     var root = $('#maker'); if (!root) return;
     var m = maker(param('id'));
@@ -243,13 +258,34 @@
     document.title = m.name + '｜しずおか作り手市場';
     $('#crumb-name').textContent = m.name;
     var items = C.products.filter(function (p) { return p.maker === m.id; });
-    root.innerHTML = '<div class="maker-hero"><div><span class="eyebrow">MAKER</span><h1>' + esc(m.name) + '</h1>' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">' + esc(m.craft) + '</span><span class="tag">' + esc((C.regions[m.region] || {}).name) + '・' + esc(m.city) + '</span>' + (m.since ? '<span class="tag">' + m.since + '年から</span>' : '') + '</div>' +
-      '<p class="story">' + esc(m.story) + '</p>' +
-      (/^[A-Za-z0-9._]{1,30}$/.test(m.instagram || '') ? '<p class="maker-ig"><a href="https://www.instagram.com/' + m.instagram + '/" target="_blank" rel="noopener">Instagram　@' + esc(m.instagram) + ' →</a></p>' : '') +
-      '</div><p class="q">' + esc(m.quote) + '</p></div>' +
-      '<div class="maker-photo">' + (m.photo ? '<img src="' + esc(m.photo) + '" alt="' + esc(m.name) + '">' : fabric(m.pattern, 'ai', '')) + '</div>' +
-      '<div class="sec" style="padding-bottom:clamp(56px,8vw,96px)"><div class="cat-title"><h3>' + esc(m.name) + 'の品</h3><span class="en">ITEMS ・ ' + items.length + '</span></div><div class="items">' + items.map(card).join('') + '</div></div>';
+    var region = (C.regions[m.region] || {}).name || '';
+    // ブランドヒストリー：年表（[{year, text}]）か文章。なければ紹介文（story）
+    var hrows = Array.isArray(m.history) ? m.history.filter(function (h) { return h && typeof h === 'object' && (h.year || h.text); }) : [];
+    var hist = hrows.length
+      ? '<ol class="mk-history">' + hrows.map(function (h) { return '<li><b>' + esc(h.year) + '</b><div>' + paras(h.text) + '</div></li>'; }).join('') + '</ol>'
+      : '<div class="mk-prose">' + paras(typeof m.history === 'string' && m.history ? m.history : m.story) + '</div>';
+    var thoughts = typeof m.thoughts === 'string' && m.thoughts ? '<div class="mk-prose">' + paras(m.thoughts) + '</div>' : ((hrows.length || typeof m.history === 'string' && m.history) && m.story ? '<div class="mk-prose">' + paras(m.story) + '</div>' : '');
+    var others = C.makers.filter(function (x) { return x.id !== m.id; }).slice(0, 2);
+    root.innerHTML =
+      '<section class="mk-hero"><div class="mk-banner">' + bannerInner(m, true) + '</div></section>' +
+      '<div class="mk-tags"><span class="tag">' + esc(m.craft) + '</span>' + (region ? '<span class="tag">' + esc(region) + (m.city ? '・' + esc(m.city) : '') + '</span>' : '') +
+        (m.since ? '<span class="tag">' + esc(m.since) + '年から</span>' : '') +
+        (/^[A-Za-z0-9._]{1,30}$/.test(m.instagram || '') ? '<a class="maker-ig" href="https://www.instagram.com/' + m.instagram + '/" target="_blank" rel="noopener">Instagram　@' + esc(m.instagram) + ' →</a>' : '') + '</div>' +
+      '<section class="mk-sec reveal">' + mkHead('BRAND HISTORY', 'ブランドヒストリー') + hist + '</section>' +
+      (m.quote || thoughts ? '<section class="mk-sec mk-thoughts reveal">' + mkHead('THOUGHTS', '想い') + (m.quote ? '<blockquote>' + esc(m.quote) + '</blockquote>' : '') + thoughts + '</section>' : '') +
+      '<section class="mk-sec" id="items">' + mkHead('ITEMS', esc(m.name) + 'の品') +
+        (items.length ? '<div class="items">' + items.map(function (p) {
+          var can = p.status === 'on' && limit(p) > 0;
+          return '<div class="mk-item">' + card(p) + (can ? '<button type="button" class="btn mk-add" data-add="' + esc(p.id) + '">カートに入れる</button>' : '') + '</div>';
+        }).join('') + '</div>' : '<p class="empty">品は、ただいま準備中です。</p>') + '</section>' +
+      (others.length ? '<section class="mk-sec">' + mkHead('OTHER MAKERS', 'ほかの作り手') + '<div class="makers mk-grid">' + others.map(makerBanner).join('') + '</div>' +
+        '<div class="more"><a class="btn" href="makers.html">作り手をすべて見る</a></div></section>' : '');
+    root.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-add]'); if (!t) return;
+      var p = product(t.dataset.add); if (!p) return;
+      var before = cart.read()[p.id] || 0; cart.add(p.id, 1);
+      toast((cart.read()[p.id] || 0) > before ? 'カートに入れました' : 'この商品は' + limit(p) + '点までです');
+    });
   }
 
   /* ---------- カート ---------- */
