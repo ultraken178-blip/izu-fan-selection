@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>出品者の管理画面｜しずおか作り手市場</title>
+<title>出品者ログイン・管理画面｜しずおか作り手市場</title>
 <meta name="description" content="しずおか作り手市場の作り手さん向けの管理画面です。売り切れ・一時停止・在庫・内容の変更ができます。">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#F4EEE3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho+B1:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261205c">
+<link rel="stylesheet" href="assets/style.css?v=20261205d">
 </head>
 <body>
 <div class="sample-bar">ただいま公開準備中です。商品の販売はまだ始まっていません。</div>
@@ -32,10 +32,27 @@
 <div class="page-head"><span class="en">MY PAGE</span><h1>出品者の管理画面</h1><p>出品している商品の売り切れ・一時停止・在庫、<br>内容や価格の変更をここから行えます。</p></div>
   <section class="sec mng" style="padding-top:clamp(16px,3vw,32px)">
     <form class="form mng-login" id="m-login" novalidate hidden>
-      <div class="field"><label class="lbl" for="m-key">出品キー</label><input id="m-key" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="例：AB3D5F7H9K">
-        <p class="note" style="margin:8px 0 0">メールやLINEでお送りしたリンクから開くと、出品キーは自動で入ります。</p></div>
-      <button class="btn btn-solid block" type="submit">管理画面を開く</button>
+      <div class="field"><label class="lbl" for="m-email">メールアドレス</label><input id="m-email" type="email" required autocomplete="username" maxlength="120"></div>
+      <div class="field"><label class="lbl" for="m-pw">パスワード</label><input id="m-pw" type="password" required autocomplete="current-password" maxlength="100"></div>
+      <button class="btn btn-solid block" type="submit">ログイン</button>
       <p class="msg form-msg" id="m-login-msg" hidden></p>
+      <p class="note" style="margin-top:16px"><button type="button" class="linkish" id="m-to-forgot">パスワードを忘れた・はじめて設定する</button></p>
+      <p class="note">出品のお申し込みがまだの方は、<a href="join.html">出品したい方へ</a>からお申し込みください。運営が確かめたあと、パスワード設定のご案内をメールでお送りします。</p>
+    </form>
+    <form class="form mng-login" id="m-forgot" novalidate hidden>
+      <p class="note">ログインに使っているメールアドレス（はじめての方は、お申し込みのときのメールアドレス）を入れてください。パスワード設定のリンクをお送りします。</p>
+      <div class="field"><label class="lbl" for="f-email">メールアドレス</label><input id="f-email" type="email" required autocomplete="email" maxlength="120"></div>
+      <button class="btn btn-solid block" type="submit">設定のリンクを送る</button>
+      <p class="msg form-msg" id="m-forgot-msg" hidden></p>
+      <p class="note" style="margin-top:16px"><button type="button" class="linkish" data-to-login>ログインにもどる</button></p>
+    </form>
+    <form class="form mng-login" id="m-setpw" novalidate hidden>
+      <p class="note">次からは、ここで決めたメールアドレスとパスワードで「出品者ログイン」に入ります。このご案内が届いたのと別のメールアドレスにするときは、そのアドレスに確認のメールをお送りします。</p>
+      <div class="field"><label class="lbl" for="p-email">ログインに使うメールアドレス</label><input id="p-email" type="email" required autocomplete="username" maxlength="120"></div>
+      <div class="field"><label class="lbl" for="p-pw">パスワード（8文字以上）</label><input id="p-pw" type="password" required autocomplete="new-password" minlength="8" maxlength="100"></div>
+      <div class="field"><label class="lbl" for="p-pw2">パスワード（確認のため、もう一度）</label><input id="p-pw2" type="password" required autocomplete="new-password" minlength="8" maxlength="100"></div>
+      <button class="btn btn-solid block" type="submit">決めてログインする</button>
+      <p class="msg form-msg" id="m-setpw-msg" hidden></p>
     </form>
     <div id="m-app" hidden>
       <div class="mng-top">
@@ -55,7 +72,7 @@
       <p class="note">変更はサイトに1〜2分で反映されます。「残りの数」は、このサイトで売る分の数です（店頭と分けて決めてください）。空にすると数の上限はありません。</p>
       <div class="mng-items" id="m-items"></div>
       <p class="note" id="m-empty" hidden>まだ載っている商品はありません。「新しい商品を出品する」から送ってください。担当が確認してから載せます。</p>
-      <p class="note" style="margin-top:28px">別の出品者として開くときは <button type="button" class="linkish" id="m-logout">この端末から出品キーを消す</button></p>
+      <p class="note" style="margin-top:28px"><button type="button" class="linkish" id="m-logout">ログアウト</button>（共用のパソコンなどでは、使い終わったらログアウトしてください）</p>
     </div>
     <p class="note" id="m-loading" style="text-align:center">読み込んでいます…</p>
   </section>
@@ -69,13 +86,13 @@
       <p>伊豆・駿河・遠江。静岡でものをつくる人の品を、つくる人のことばと一緒にお届けするお店です。<br>運営：株式会社まちのプロデューサーズ（静岡県三島市）</p>
     </div>
     <div><h4>SHOP</h4><ul><li><a href="shop.html">商品一覧</a></li><li><a href="shop.html?group=eat">食す</a></li><li><a href="shop.html?group=wear">纏う</a></li><li><a href="cart.html">カート</a></li></ul></div>
-    <div><h4>ABOUT</h4><ul><li><a href="index.html#story">私たちについて</a></li><li><a href="makers.html">作り手</a></li><li><a href="join.html">出品したい方へ</a></li></ul></div>
+    <div><h4>ABOUT</h4><ul><li><a href="index.html#story">私たちについて</a></li><li><a href="makers.html">作り手</a></li><li><a href="join.html">出品したい方へ</a></li><li><a href="manage.html">出品者ログイン</a></li></ul></div>
     <div><h4>GUIDE</h4><ul><li><a href="guide.html">ご利用ガイド</a></li><li><a href="guide.html#shipping">送料・お届け</a></li><li><a href="guide.html#return">返品・交換</a></li><li><a href="tokushoho.html">特定商取引法に基づく表記</a></li></ul></div>
   </div>
   <div class="wrap copy"><span>© <span id="year">2026</span> MACHI NO PRODUCERS Inc.</span><span>SHIZUOKA ・ IZU ・ SURUGA ・ TOTOMI</span></div>
 </footer>
 <script src="data/catalog.js"></script>
-<script src="assets/app.js?v=20261205c"></script>
+<script src="assets/app.js?v=20261205d"></script>
 <script>
 (function(){
   var EP='https://script.google.com/macros/s/AKfycbxg6iNWFrZCdZdwyvbJ46pFObkCMlNFdLEjkuC2Zvzq2sGRwvyRjoOYv5K5_EEY5Y0f7g/exec';
@@ -85,13 +102,18 @@
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
   var yen=function(n){return Number(n||0).toLocaleString('ja-JP')+'円';};
   try{key=localStorage.getItem(KEY)||'';}catch(e){}
-  var hk=/[#&]k=([0-9A-Za-z-]{8,20})/.exec(location.hash||'');
+  var hk=/[#&]k=([0-9A-Za-z-]{8,20})/.exec(location.hash||''),ht=/[#&]t=([0-9a-f]{40})/.exec(location.hash||''),token=ht?ht[1]:'';
+  if(ht){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
   if(hk){key=hk[1].toUpperCase();try{localStorage.setItem(KEY,key);}catch(e){}try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
   var call=function(o){o.key=key;return fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json();}).catch(function(){return {ok:false,error:'通信できませんでした。電波の状況を確かめて、もう一度お試しください。'};});};
   var say=function(t,good){var m=$('m-msg');m.textContent=t;m.className='msg'+(good?' ok':'');m.hidden=false;m.scrollIntoView({block:'nearest'});};
   var STATUS={on:['販売中','st-on'],soon:['一時停止中','st-soon'],sold:['売り切れ','st-sold']};
   var items=[];
-  var showLogin=function(err){$('m-loading').hidden=true;$('m-app').hidden=true;$('m-login').hidden=false;if(err){var m=$('m-login-msg');m.textContent=err;m.hidden=false;}};
+  var FORMS=['m-login','m-forgot','m-setpw'];
+  var showForm=function(id,err,good){$('m-loading').hidden=true;$('m-app').hidden=true;FORMS.forEach(function(f){$(f).hidden=f!==id;});
+    var m=$(id+'-msg');if(err){m.textContent=err;m.className='msg form-msg'+(good?' ok':'');m.hidden=false;}else m.hidden=true;
+    document.querySelector('.page-head h1').textContent=id==='m-login'?'出品者ログイン':id==='m-forgot'?'パスワードの設定':'パスワードを決める';};
+  var showLogin=function(err){showForm('m-login',err);};
   var render=function(){
     var box=$('m-items');box.textContent='';
     $('m-empty').hidden=items.length>0;
@@ -175,7 +197,7 @@
   var load=function(){
     call({action:'my'}).then(function(j){
       if(!j.ok){showLogin(j.error);return;}
-      $('m-loading').hidden=true;$('m-login').hidden=true;$('m-app').hidden=false;
+      $('m-loading').hidden=true;FORMS.forEach(function(f){$(f).hidden=true;});$('m-app').hidden=false;document.querySelector('.page-head h1').textContent='出品者の管理画面';
       $('m-name').textContent=j.maker.name+' さま';
       $('m-plan').textContent=j.maker.plan+'プラン（販売手数料 '+Math.round(j.maker.rate*100)+'%）';
       var pl=$('m-pending');pl.textContent='';
@@ -184,9 +206,24 @@
       items=j.items||[];render();loadOrders();
     });
   };
-  $('m-login').addEventListener('submit',function(e){e.preventDefault();key=$('m-key').value.trim().toUpperCase();if(!key)return;try{localStorage.setItem(KEY,key);}catch(x){}$('m-login').hidden=true;$('m-loading').hidden=false;load();});
+  var post=function(o){return fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json();}).catch(function(){return {ok:false,error:'通信できませんでした。電波の状況を確かめて、もう一度お試しください。'};});};
+  var busy=function(form,on){var b=form.querySelector('button[type=submit]');b.disabled=on;};
+  var enter=function(k){key=k;try{localStorage.setItem(KEY,key);}catch(x){}FORMS.forEach(function(f){$(f).hidden=true;});$('m-loading').hidden=false;load();};
+  $('m-login').addEventListener('submit',function(e){e.preventDefault();var f=e.target,em=$('m-email').value.trim(),pw=$('m-pw').value;
+    if(!em||!pw){showForm('m-login','メールアドレスとパスワードを入れてください。');return;}
+    busy(f,true);post({action:'login',email:em,password:pw}).then(function(j){busy(f,false);if(!j.ok){showForm('m-login',j.error);return;}$('m-pw').value='';enter(j.key);});});
+  $('m-forgot').addEventListener('submit',function(e){e.preventDefault();var f=e.target,em=$('f-email').value.trim();
+    if(!em){showForm('m-forgot','メールアドレスを入れてください。');return;}
+    busy(f,true);post({action:'forgot',email:em}).then(function(j){busy(f,false);showForm('m-forgot',j.ok?j.message:j.error,j.ok);});});
+  $('m-setpw').addEventListener('submit',function(e){e.preventDefault();var f=e.target,em=$('p-email').value.trim(),pw=$('p-pw').value;
+    if(!em){showForm('m-setpw','ログインに使うメールアドレスを入れてください。');return;}
+    if(pw.length<8){showForm('m-setpw','パスワードは8文字以上にしてください。');return;}
+    if(pw!==$('p-pw2').value){showForm('m-setpw','確認のパスワードが一致しません。');return;}
+    busy(f,true);post({action:'setpw',token:token,email:em,password:pw}).then(function(j){busy(f,false);if(!j.ok){showForm('m-setpw',j.error);return;}if(j.confirm){token='';$('p-pw').value=$('p-pw2').value='';busy(f,true);showForm('m-setpw',j.message,true);return;}token='';$('p-pw').value=$('p-pw2').value='';enter(j.key);});});
+  $('m-to-forgot').addEventListener('click',function(){$('f-email').value=$('m-email').value;showForm('m-forgot');});
+  document.querySelectorAll('[data-to-login]').forEach(function(b){b.addEventListener('click',function(){showForm('m-login');});});
   $('m-logout').addEventListener('click',function(){try{localStorage.removeItem(KEY);}catch(e){}key='';showLogin();});
-  if(key)load();else showLogin();
+  if(token)showForm('m-setpw');else if(key)load();else showLogin();
 })();
 </script>
 </body>

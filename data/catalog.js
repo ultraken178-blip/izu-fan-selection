@@ -77,7 +77,8 @@ window.CATALOG = {
       "story": "カード決済の試験のための作り手です。公開前に必ず消します。",
       "photo": "image/hero-fuji.jpg",
       "pattern": "seigaiha",
-      "test": true
+      "test": true,
+      "instagram": "machi_pro_test"
     },
     {
       "id": "test-maker-b",
