@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F4EEE3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho+B1:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261205e">
+<link rel="stylesheet" href="assets/style.css?v=20261205f">
 </head>
 <body>
 <div class="sample-bar">ただいま公開準備中です。商品の販売はまだ始まっていません。</div>
@@ -127,15 +127,12 @@
         <div class="field"><label class="lbl" for="f-holder">口座名義（カナ）<em>必須</em></label><input id="f-holder" required name="holder" placeholder="例：カ）マチノプロデューサーズ" autocomplete="off"></div>
         <p class="note" style="margin:0">口座番号は、売上のお振り込みにだけ使います。通知メールには全桁を載せず、担当者だけが見られる一覧に保存します。</p>
       </fieldset>
-      <div class="field"><label class="lbl" for="f-items">出品したい品の名前（複数ある場合は改行で）</label><textarea id="f-items" name="items" rows="3"></textarea></div>
-      <div class="field photo-field">
-        <label class="lbl" for="ec-photos">出品したい品の写真</label>
-        <p class="note" style="margin:0">JPG・PNG・HEICなど／10枚まで・1枚10MBまで。スマホのカメラロールから選べます。</p>
-        <label class="btn pick" for="ec-photos">＋ 写真を選ぶ</label>
-        <input type="file" id="ec-photos" accept="image/*" multiple class="vh">
-        <div class="pthumbs" id="ec-thumbs"></div>
+      <fieldset class="bankset items-set"><legend>出品したい品<small>品ごとに、名前とその品の写真を入れてください（任意・あとからでも出品できます）</small></legend>
+        <div id="item-list"></div>
+        <button type="button" class="btn pick" id="item-add">＋ 品を追加</button>
+        <p class="note" style="margin:0">1つの品に写真3枚まで、全部で10枚まで（1枚10MBまで）。JPG・PNG・HEICなど、スマホのカメラロールから選べます。</p>
         <p class="note" id="ec-photo-note" aria-live="polite" style="margin:0"></p>
-      </div>
+      </fieldset>
       <div class="field"><label class="lbl" for="f-msg">ひとこと（お店のURL・ご質問など）</label><textarea id="f-msg" name="msg" rows="4"></textarea></div>
       <div class="field"><label class="agree"><input type="checkbox" name="agree" required> <span>出品ルール・出品規約とプライバシーポリシーに同意します（正式な規約は、販売開始までにこのサイトに掲載します）</span></label></div>
       <p class="vh" aria-hidden="true"><label>空欄のままにしてください<input name="website" tabindex="-1" autocomplete="off"></label></p>
@@ -160,37 +157,60 @@
   <div class="wrap copy"><span>© <span id="year">2026</span> MACHI NO PRODUCERS Inc.</span><span>SHIZUOKA ・ IZU ・ SURUGA ・ TOTOMI</span></div>
 </footer>
 <script src="data/catalog.js"></script>
-<script src="assets/app.js?v=20261205e"></script>
+<script src="assets/app.js?v=20261205f"></script>
 <script>
 (function(){
-  var inp=document.getElementById('ec-photos'),box=document.getElementById('ec-thumbs'),note=document.getElementById('ec-photo-note');
-  if(inp){
-    var files=[],MAX=10,MB=10;
-    var render=function(){
-      box.textContent='';
-      files.forEach(function(f,i){
+  // 出品したい品：品ごとに名前と写真（どの写真がどの品か分かるように）
+  var list=document.getElementById('item-list'),addBtn=document.getElementById('item-add'),note=document.getElementById('ec-photo-note');
+  var items=[],MAXI=5,PER=3,MAX=10,MB=10;
+  var total=function(){return items.reduce(function(n,it){return n+it.files.length;},0);};
+  var renderItems=function(){
+    list.textContent='';
+    items.forEach(function(it,i){
+      var card=document.createElement('div');card.className='item-card';
+      card.innerHTML='<div class="item-head"><b>品'+(i+1)+'</b><button type="button" class="linkish" data-rm>この品を外す</button></div>'+
+        '<input type="text" maxlength="60" placeholder="品の名前（例：わさび漬け 150g）" aria-label="品'+(i+1)+'の名前">'+
+        '<div class="item-photos"><div class="pthumbs"></div><label class="btn pick">＋ 写真<input type="file" accept="image/*" multiple class="vh"></label></div>';
+      var name=card.querySelector('input[type=text]'),pick=card.querySelector('input[type=file]'),th=card.querySelector('.pthumbs');
+      name.value=it.name;name.addEventListener('input',function(){it.name=name.value;});
+      card.querySelector('[data-rm]').addEventListener('click',function(){items.splice(i,1);if(!items.length)items.push({name:'',files:[]});renderItems();});
+      it.files.forEach(function(fl,k){
         var d=document.createElement('div');d.className='thumb';
-        var img=document.createElement('img');img.alt=f.name;img.src=URL.createObjectURL(f);img.onload=function(){URL.revokeObjectURL(img.src);};
-        var x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label',f.name+' を外す');
-        x.addEventListener('click',function(){files.splice(i,1);render();});
-        d.appendChild(img);d.appendChild(x);box.appendChild(d);
+        var img=document.createElement('img');img.alt=fl.name;img.src=URL.createObjectURL(fl);img.onload=function(){URL.revokeObjectURL(img.src);};
+        var x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label',fl.name+' を外す');
+        x.addEventListener('click',function(){it.files.splice(k,1);renderItems();});
+        d.appendChild(img);d.appendChild(x);th.appendChild(d);
       });
-      if(!note.dataset.warn)note.textContent=files.length?files.length+'枚を選択中（あと'+(MAX-files.length)+'枚）':'';
-      note.dataset.warn='';
-    };
-    inp.addEventListener('change',function(){
-      var skipped=[];
-      Array.prototype.forEach.call(inp.files,function(f){
-        if(!/^image\//.test(f.type)&&!/\.(heic|heif)$/i.test(f.name)){skipped.push(f.name+'（画像ではありません）');return;}
-        if(f.size>MB*1024*1024){skipped.push(f.name+'（'+MB+'MBを超えています）');return;}
-        if(files.length>=MAX){skipped.push(f.name+'（'+MAX+'枚を超えています）');return;}
-        files.push(f);
+      pick.parentNode.hidden=it.files.length>=PER;
+      pick.addEventListener('change',function(){
+        var skipped=[];
+        Array.prototype.forEach.call(pick.files,function(fl){
+          if(!/^image\//.test(fl.type)&&!/\.(heic|heif)$/i.test(fl.name)){skipped.push(fl.name+'（画像ではありません）');return;}
+          if(fl.size>MB*1024*1024){skipped.push(fl.name+'（'+MB+'MBを超えています）');return;}
+          if(it.files.length>=PER){skipped.push(fl.name+'（1つの品に'+PER+'枚まで）');return;}
+          if(total()>=MAX){skipped.push(fl.name+'（全部で'+MAX+'枚まで）');return;}
+          it.files.push(fl);
+        });
+        pick.value='';renderItems();
+        if(skipped.length)note.textContent='追加できなかった写真：'+skipped.join('、');
       });
-      inp.value='';
-      if(skipped.length){note.dataset.warn='1';note.textContent='追加できなかった画像：'+skipped.join('、');}
-      render();
+      list.appendChild(card);
     });
-  }
+    addBtn.hidden=items.length>=MAXI;
+    if(!note.dataset.keep)note.textContent=total()?'写真 '+total()+'枚（あと'+(MAX-total())+'枚）':'';
+  };
+  var resetItems=function(){items=[{name:'',files:[]}];renderItems();};
+  if(list){addBtn.addEventListener('click',function(){if(items.length<MAXI){items.push({name:'',files:[]});renderItems();list.lastChild.querySelector('input').focus();}});resetItems();}
+  // 送る前に：名前のない写真・写真のない名前を止める。空の枠は無視する
+  var itemsToSend=function(){
+    var out=[];
+    for(var i=0;i<items.length;i++){var it=items[i],n=it.name.trim();
+      if(!n&&!it.files.length)continue;
+      if(!n){var e1=new Error('品'+(i+1)+'の名前を入れてください（写真がどの品か分かるように）。');e1.user=true;throw e1;}
+      if(!it.files.length){var e2=new Error('品'+(i+1)+'「'+n+'」の写真を1枚以上選んでください。');e2.user=true;throw e2;}
+      out.push({name:n,files:it.files});}
+    return out;
+  };
   var f=document.getElementById('early-form');
   if(f){
     var msgEl=document.getElementById('form-msg'),btn=f.querySelector('button[type=submit]');
@@ -231,24 +251,26 @@
       if(f.elements.password.value!==f.elements.password2.value){say('確認のパスワードが一致しません。',true);f.elements.password2.focus();return;}
       if(!f.elements.noInstagram.checked&&!f.elements.instagram.value.trim()){say('Instagramのアカウントを入れてください。お持ちでなければ「持っていない」にチェックしてください。',true);f.elements.instagram.focus();return;}
       var ep=f.getAttribute('data-endpoint');
-      if(!ep){say('試作のため、送信先はまだつながっていません。本番では、この内容と画像'+(files.length?'（'+files.length+'枚）':'')+'がGoogleドライブに保存され、担当に届きます。');return;}
+      var sendItems;try{sendItems=itemsToSend();}catch(er){say(er.message,true);return;}
+      if(!ep){say('試作のため、送信先はまだつながっていません。本番では、この内容と画像'+(total()?'（'+total()+'枚）':'')+'がGoogleドライブに保存され、担当に届きます。');return;}
       var el=f.elements,label=btn.textContent;
       sending=true;btn.disabled=true;btn.textContent='送信中…';say('送信しています。画像が多いと少し時間がかかります。');
       var docs;
-      Promise.all(docKinds().map(readDoc)).then(function(d){docs=d;return Promise.all(files.map(function(x){return shrink(x).then(function(o){
+      var flat=[];sendItems.forEach(function(it,i){it.files.forEach(function(x){flat.push({x:x,item:i+1});});});
+      Promise.all(docKinds().map(readDoc)).then(function(d){docs=d;return Promise.all(flat.map(function(p){var x=p.x;return shrink(x).then(function(o){
         if(o.blob.size>8*1024*1024){var er=new Error('「'+x.name+'」が大きすぎて送れません。JPEGで保存し直すか、外してください。');er.user=true;throw er;}
-        return b64(o.blob).then(function(d){return {name:o.name,type:o.type,data:d};});
+        return b64(o.blob).then(function(d){return {name:o.name,type:o.type,data:d,item:p.item};});
       });}));}).then(function(photos){
         return fetch(ep,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({
           kind:el.kind.value,company:el.company.value,name:el.name.value,email:el.email.value,password:el.password.value,tel:el.tel.value,
-          items:el.items.value,msg:el.msg.value,agree:el.agree.checked,website:el.website.value,photos:photos,
+          itemNames:sendItems.map(function(it){return it.name;}),msg:el.msg.value,agree:el.agree.checked,website:el.website.value,photos:photos,
           bank:el.bank.value,branch:el.branch.value,acctType:el.acctType.value,acctNo:el.acctNo.value,holder:el.holder.value,
           address:el.address.value,goods:(f.querySelector('input[name=goods]:checked')||{}).value||'',used:el.used.checked,docs:docs,
           instagram:el.instagram.value,noInstagram:el.noInstagram.checked})});
       }).then(function(r){return r.json();}).then(function(j){
         if(!j.ok){var er=new Error(j.error||'送信に失敗しました。');er.user=true;throw er;}
         var pay={'EC出品 STANDARD':'https://buy.stripe.com/aFa6oJ1IycPAdTf2uZbQY05','EC出品 PREMIUM':'https://buy.stripe.com/aFadRbevk5n82ax8TnbQY06'}[el.kind.value],mail=el.email.value;
-        f.reset();files.length=0;render();showDocs();ig.disabled=false;
+        f.reset();resetItems();showDocs();ig.disabled=false;
         var vmsg='「'+mail+'」に確認のメールをお送りしました。メールのリンクを開くと、お申し込みが審査に進みます（72時間以内）。届かないときは、迷惑メールのフォルダもご確認ください。';
         if(pay){say('お申し込みを受け付けました（受付番号 '+j.id+'）。'+vmsg+' 続けて、カードのお支払い画面へ移ります…');setTimeout(function(){location.href=pay+'?prefilled_email='+encodeURIComponent(mail)+'&client_reference_id='+String(j.id).replace(/[^A-Za-z0-9_-]/g,'_');},4000);return;}
         say('お申し込みを受け付けました（受付番号 '+j.id+'）。'+vmsg+' 審査が終わったら、メールでお知らせします。');
