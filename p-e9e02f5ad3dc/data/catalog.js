@@ -5,6 +5,12 @@
  *   カード決済のサーバー（Google Apps Script）がこのファイルを読んで、価格を確かめています。
  * ・sample: true はサンプル。本番のカード決済（本番キー）では買えないようにしてあります。
  * ・公開前のため、掲載は許可をもらった商品だけ（いまは伊豆ファン倶楽部ジェラート1点・status: soon で販売前）。見本は EC/catalog_samples.json に保管。
+ * ・作り手（makers）の任意の項目：
+ *     en：ローマ字（バナーと作り手ページの名前の下に小さく出る）
+ *     kicker：名前の上に出す短いことば（2行まで。例 ["駿河竹千筋細工", "三代目の工房"]）。なければ「品の種類」と「地域・市町」
+ *     cover：バナー用の写真（なければ photo）
+ *     history：ブランドヒストリー。文章か、年表にするときは year（年）と text（できごと）の組を並べる（なければ story）
+ *     thoughts：想いの文章（quote の下に出る）
  * ・group：eat=食す / wear=纏う
  * ・region（旧国名）：izu=伊豆 / suruga=駿河 / totomi=遠江
  * ・status：on=販売中 / soon=準備中 / sold=売り切れ
@@ -65,6 +71,8 @@ window.CATALOG = {
       "quote": "伊豆の魅力を、ひとさじに。",
       "story": "三島の馬鈴薯、函南のマンゴー、熱海の塩、天城の本わさび、東伊豆のくろもじと熱海の椿油。伊豆の素材と、その土地の作り手と手を組んで、ジェラートに仕立てました。",
       "photo": "image/izufan-gelato-1.jpg",
+      "en": "izu fan club",
+      "kicker": ["伊豆の素材と作り手でつくる", "ジェラート"],
       "pattern": "seigaiha"
     },
     {
