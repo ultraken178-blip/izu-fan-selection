@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#F4EEE3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho+B1:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261205c">
+<link rel="stylesheet" href="assets/style.css?v=20261205d">
 </head>
 <body>
 <div class="sample-bar">ただいま公開準備中です。商品の販売はまだ始まっていません。</div>
@@ -33,14 +33,13 @@
 <div class="page-head"><span class="en">LISTING</span><h1>商品を出品する</h1><p>出品者さま向けのフォームです。<br>担当が内容を確かめてから、サイトに載せます。</p></div>
   <section class="sec" style="padding-top:clamp(16px,3vw,32px)">
     <div class="sell-ways">
-      <div><b>リンクから開く</b><p>メールやLINEでお送りした「出品用のリンク」を押すと、出品キーが入った状態でこのフォームが開きます。</p></div>
+      <div><b>ログインしてから</b><p>「出品者ログイン」で、ご自身で決めたメールアドレスとパスワードを入れてから、管理画面の「新しい商品を出品する」で開きます。</p></div>
       <div><b>入れるのは3つだけ</b><p>写真・商品名・販売価格を入れて送れば完了。説明文やカテゴリは、わかる範囲で大丈夫です。</p></div>
     </div>
-    <p class="note" style="max-width:760px;margin:0 auto 18px">出品キーは、出品のお申し込みを運営が確かめたあと、メールでお知らせしています。わからないときは、まちプロの公式LINEでお気軽にお尋ねください。まだ出品者でない方は、<a href="join.html">出品のご案内</a>からお申し込みください。</p>
-    <p class="note" style="max-width:760px;margin:0 auto 18px">出品した商品の売り切れ・一時停止・在庫・価格の変更は、<a href="manage.html">出品者の管理画面</a>からできます。</p>
+    <div class="msg" id="s-need-login" style="max-width:760px;margin:0 auto 18px" hidden>出品するには、先に<a href="manage.html">出品者ログイン</a>をしてください。まだ出品者でない方は、<a href="join.html">出品のご案内</a>からお申し込みください（運営が確かめたあと、パスワード設定のご案内をメールでお送りします）。</div>
+    <p class="note" style="max-width:760px;margin:0 auto 18px">出品した商品の売り切れ・一時停止・在庫・価格の変更は、<a href="manage.html">出品者ログイン</a>（管理画面）からできます。</p>
     <form class="form" id="sell-form" data-endpoint="https://script.google.com/macros/s/AKfycbxg6iNWFrZCdZdwyvbJ46pFObkCMlNFdLEjkuC2Zvzq2sGRwvyRjoOYv5K5_EEY5Y0f7g/exec" novalidate>
-      <div class="field"><label class="lbl" for="s-key">出品キー<em>必須</em></label><input id="s-key" name="key" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="例：AB3D5F7H9K">
-        <label class="agree remember"><input type="checkbox" id="s-remember" checked> <span>この端末に出品キーを覚えておく</span></label></div>
+      <input id="s-key" name="key" type="hidden">
       <div class="field photo-field">
         <span class="lbl">商品の写真<em>必須</em></span>
         <p class="note" style="margin:0">3枚まで。いちばん見てほしい写真を最初に選んでください。明るい場所で、商品全体が入った写真がおすすめです。</p>
@@ -93,13 +92,13 @@
       <p>伊豆・駿河・遠江。静岡でものをつくる人の品を、つくる人のことばと一緒にお届けするお店です。<br>運営：株式会社まちのプロデューサーズ（静岡県三島市）</p>
     </div>
     <div><h4>SHOP</h4><ul><li><a href="shop.html">商品一覧</a></li><li><a href="shop.html?group=eat">食す</a></li><li><a href="shop.html?group=wear">纏う</a></li><li><a href="cart.html">カート</a></li></ul></div>
-    <div><h4>ABOUT</h4><ul><li><a href="index.html#story">私たちについて</a></li><li><a href="makers.html">作り手</a></li><li><a href="join.html">出品したい方へ</a></li></ul></div>
+    <div><h4>ABOUT</h4><ul><li><a href="index.html#story">私たちについて</a></li><li><a href="makers.html">作り手</a></li><li><a href="join.html">出品したい方へ</a></li><li><a href="manage.html">出品者ログイン</a></li></ul></div>
     <div><h4>GUIDE</h4><ul><li><a href="guide.html">ご利用ガイド</a></li><li><a href="guide.html#shipping">送料・お届け</a></li><li><a href="guide.html#return">返品・交換</a></li><li><a href="tokushoho.html">特定商取引法に基づく表記</a></li></ul></div>
   </div>
   <div class="wrap copy"><span>© <span id="year">2026</span> MACHI NO PRODUCERS Inc.</span><span>SHIZUOKA ・ IZU ・ SURUGA ・ TOTOMI</span></div>
 </footer>
 <script src="data/catalog.js"></script>
-<script src="assets/app.js?v=20261205c"></script>
+<script src="assets/app.js?v=20261205d"></script>
 <script>
 (function(){
   var f=document.getElementById('sell-form');if(!f)return;
@@ -115,6 +114,8 @@
   var hk=/[#&]k=([0-9A-Za-z-]{8,20})/.exec(location.hash||'');
   if(hk){el.key.value=hk[1].toUpperCase();try{localStorage.setItem(KEY,el.key.value);}catch(e){}
     try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+  // ログインしていないときは、フォームの代わりにログインの案内を出す
+  if(!el.key.value){f.hidden=true;document.getElementById('s-need-login').hidden=false;}
   // お受け取りの目安
   var RATES=[['FREE',.15],['STANDARD',.10],['PREMIUM',.07]];
   var norm=function(s){return String(s||'').replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);}).replace(/[,，円¥￥\s]/g,'');};
@@ -170,7 +171,7 @@
     e.preventDefault();
     if(sending)return;
     var price=norm(el.price.value);
-    if(!el.key.value.trim()){say('出品キーを入れてください。',true);el.key.focus();return;}
+    if(!el.key.value.trim()){say('先に出品者ログインをしてください。',true);return;}
     if(!files.length){say('写真を1枚以上選んでください。',true);return;}
     if(!el.name.value.trim()){say('商品名を入れてください。',true);el.name.focus();return;}
     if(!/^\d{1,7}$/.test(price)||Number(price)<50||Number(price)>1000000){say('販売価格は50〜1,000,000円の数字で入れてください。',true);el.price.focus();return;}
@@ -186,7 +187,6 @@
         category:el.category.value,unit:el.unit.value,catch:el.catch.value,detail:el.detail.value,website:el.website.value,photos:photos})});
     }).then(function(r){return r.json();}).then(function(j){
       if(!j.ok){var er=new Error(j.error||'送信に失敗しました。');er.user=true;throw er;}
-      try{if(document.getElementById('s-remember').checked)localStorage.setItem(KEY,el.key.value.trim());else localStorage.removeItem(KEY);}catch(e){}
       var key=el.key.value;f.reset();el.key.value=key;files.length=0;render();th.hidden=true;
       say('受け付けました（受付番号 '+j.id+'）。'+(j.maker?j.maker+' さまの出品として、':'')+'担当が内容を確かめてからサイトに載せます。'+(j.takeHome?'お受け取りの目安は1点 '+yen(j.takeHome)+'（'+j.plan+'）です。':'')+'続けて出品する場合は、そのまま次の商品を入力してください。');
       msg.scrollIntoView({block:'center'});

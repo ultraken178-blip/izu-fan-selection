@@ -442,3 +442,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .mo-ship label{flex:1 1 260px;min-width:0}.mo-ship input{width:100%}
 .mi-st.st-done{background:var(--line)}
 #orders{scroll-margin-top:90px}
+/* 申し込み：所在地（静岡県＋入力）・Instagram（@＋入力）・取り扱う品 */
+.pref-in{display:flex;align-items:stretch;min-width:0}
+.pref-in>span{display:flex;align-items:center;padding:0 12px;border:1px solid var(--line);border-right:0;background:var(--paper);font-size:14px;white-space:nowrap}
+.pref-in>input{flex:1;min-width:0}
+.radios{display:flex;flex-wrap:wrap;gap:8px 20px}
+.radios label{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px}
+[data-doc] input[type=file]{font-size:14px;max-width:100%}
+.form .radios input[type=radio]{width:auto;min-height:0;padding:0;border:0;margin:0}
+.maker-ig{margin:14px 0 0;font-size:14px;letter-spacing:.06em}.maker-ig a{border-bottom:1px solid currentColor;padding-bottom:2px}

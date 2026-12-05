@@ -245,7 +245,9 @@
     var items = C.products.filter(function (p) { return p.maker === m.id; });
     root.innerHTML = '<div class="maker-hero"><div><span class="eyebrow">MAKER</span><h1>' + esc(m.name) + '</h1>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">' + esc(m.craft) + '</span><span class="tag">' + esc((C.regions[m.region] || {}).name) + '・' + esc(m.city) + '</span>' + (m.since ? '<span class="tag">' + m.since + '年から</span>' : '') + '</div>' +
-      '<p class="story">' + esc(m.story) + '</p></div><p class="q">' + esc(m.quote) + '</p></div>' +
+      '<p class="story">' + esc(m.story) + '</p>' +
+      (/^[A-Za-z0-9._]{1,30}$/.test(m.instagram || '') ? '<p class="maker-ig"><a href="https://www.instagram.com/' + m.instagram + '/" target="_blank" rel="noopener">Instagram　@' + esc(m.instagram) + ' →</a></p>' : '') +
+      '</div><p class="q">' + esc(m.quote) + '</p></div>' +
       '<div class="maker-photo">' + (m.photo ? '<img src="' + esc(m.photo) + '" alt="' + esc(m.name) + '">' : fabric(m.pattern, 'ai', '')) + '</div>' +
       '<div class="sec" style="padding-bottom:clamp(56px,8vw,96px)"><div class="cat-title"><h3>' + esc(m.name) + 'の品</h3><span class="en">ITEMS ・ ' + items.length + '</span></div><div class="items">' + items.map(card).join('') + '</div></div>';
   }
