@@ -524,3 +524,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .mk-history li{grid-template-columns:minmax(0,1fr);gap:2px}
   .mk-tags .maker-ig{margin:0}
 }
+
+/* 着物リメイク：仕立て直す前の着物 */
+.price.tbd{font-family:var(--f-sans);font-size:14px;letter-spacing:.08em;color:var(--usuzumi)}
+.before-pip{position:absolute;right:10px;bottom:10px;width:28%;max-width:96px;aspect-ratio:3/4;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.25);background:#fff;overflow:hidden}
+.before-pip img{width:100%;height:100%;object-fit:cover;display:block}
+.before-pip span{position:absolute;left:0;right:0;bottom:0;font-size:10px;letter-spacing:.06em;text-align:center;color:#fff;background:rgba(0,0,0,.55);padding:2px 0}
+.ba{grid-column:1/-1;min-width:0;position:relative;z-index:1;background:var(--kinari);padding-top:clamp(24px,4vw,48px)}
+.maker-box{position:relative;z-index:1}
+.ba h2{font-size:clamp(20px,2.6vw,28px);margin:6px 0 20px;text-wrap:balance}
+.ba-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(10px,2.5vw,32px);align-items:center;max-width:860px}
+.ba-row figure{margin:0;min-width:0}
+.ba-row img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--paper)}
+.ba-row figcaption{margin-top:10px;font-size:13px;line-height:1.6}
+.ba-row figcaption b{display:block;font-family:var(--f-en);font-weight:500;letter-spacing:.18em;font-size:12px;color:var(--shu)}
+.ba-arrow{font-size:clamp(18px,3vw,30px);color:var(--usuzumi)}
+.ba .note{margin-top:16px}

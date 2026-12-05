@@ -11,6 +11,8 @@
  *     cover：バナー用の写真（なければ photo）
  *     history：ブランドヒストリー。文章か、年表にするときは year（年）と text（できごと）の組を並べる（なければ story）
  *     thoughts：想いの文章（quote の下に出る）
+ * ・商品の任意の項目：before：リメイク前の着物（image に写真、label に「黒留袖」などの呼び名）。商品ページに「仕立て直す前の着物」として並べて出す
+ * ・price：まだ決まっていないときは null（「価格は準備中」と出る。status は soon のまま）
  * ・group：eat=食す / wear=纏う
  * ・region（旧国名）：izu=伊豆 / suruga=駿河 / totomi=遠江
  * ・status：on=販売中 / soon=準備中 / sold=売り切れ
@@ -72,8 +74,30 @@ window.CATALOG = {
       "story": "三島の馬鈴薯、函南のマンゴー、熱海の塩、天城の本わさび、東伊豆のくろもじと熱海の椿油。伊豆の素材と、その土地の作り手と手を組んで、ジェラートに仕立てました。",
       "photo": "image/izufan-gelato-1.jpg",
       "en": "izu fan club",
-      "kicker": ["伊豆の素材と作り手でつくる", "ジェラート"],
+      "kicker": [
+        "伊豆の素材と作り手でつくる",
+        "ジェラート"
+      ],
       "pattern": "seigaiha"
+    },
+    {
+      "id": "amanoya-gofuku",
+      "name": "天野屋呉服店",
+      "region": "suruga",
+      "city": "島田市",
+      "craft": "着物リメイク服",
+      "en": "Amanoya Gofukuten",
+      "kicker": [
+        "呉服店が仕立て直す",
+        "きもの Re: クロース"
+      ],
+      "quote": "「きもの」は最大のサスティナブル。",
+      "story": "東海道の宿場町・島田の本通りで、120余年続く呉服店です。タンスで眠ったままの着物を、柄の位置と生地の張りを見極めて、いま着られる洋服に仕立て直しています。",
+      "history": "江戸時代の両替商、質屋を経て、明治時代の後期に衣料を扱う「ふるてや」に。そこから呉服の専門店として、島田市本通りで120余年、地元のお客様と歩んできました。「信用・信頼・安心」を信条に、着物の販売だけでなく、丸洗いやしみ抜き、染め直しといったお手入れ（悉皆）まで、着物のことを丸ごと引き受けています。",
+      "thoughts": "親の着物がたくさんあるけれど自分は着ない。防虫剤のにおいやシミが気になる。体格が変わって、そのままでは着られない。そんな声が、お店に日ごろから寄せられてきました。新しい着物を売るだけでは応えきれないと考え、着物をお持ちの方のお困りごと全般に応える取り組みを始め、その一つとして着物を洋服に仕立て直す「きもの Re: クロース」が生まれました。着物の生地は反物の幅（約39cm）しかなく、ほどいて洋服にするには、柄をどこに持ってくるかという技術と手間がいります。呉服店として生地の張りや素材に合う形を見極め、専門の仕立て職人と細かく調整しながら仕上げています。",
+      "photo": "image/amanoya-casual-a-kimono.jpg",
+      "cover": "image/amanoya-cover.jpg",
+      "pattern": "asanoha"
     },
     {
       "id": "test-maker-a",
@@ -122,6 +146,116 @@ window.CATALOG = {
         "image/izufan-gelato-5.jpg",
         "image/izufan-gelato-6.jpg"
       ]
+    },
+    {
+      "maker": "amanoya-gofuku",
+      "group": "wear",
+      "category": "着物リメイク服",
+      "status": "soon",
+      "price": null,
+      "stock": 1,
+      "ship": "常温",
+      "unit": "1点のみ・サイズM（身長156〜162cmの方が目安）",
+      "id": "amanoya-party-a",
+      "name": "黒の着物から仕立てたパーティードレス（Party dress-A）",
+      "catch": "黒地に白く流れる柄を、裾にそのまま生かしました。",
+      "detail": "天野屋呉服店の「きもの Re: クロース」。一着の着物をほどいて仕立て直した、世界にひとつだけの服です（在庫1点）。古い着物の生地を使っているため、小さなシミや色の濃淡がある場合があります。採寸表は準備中です。お手入れはクリーニングをおすすめします。",
+      "images": [
+        "image/amanoya-party-a-after.jpg",
+        "image/amanoya-party-a-kimono.jpg"
+      ],
+      "before": {
+        "image": "image/amanoya-party-a-kimono.jpg",
+        "label": "黒地の着物"
+      }
+    },
+    {
+      "maker": "amanoya-gofuku",
+      "group": "wear",
+      "category": "着物リメイク服",
+      "status": "soon",
+      "price": null,
+      "stock": 1,
+      "ship": "常温",
+      "unit": "1点のみ・サイズM（身長156〜162cmの方が目安）",
+      "id": "amanoya-party-b",
+      "name": "黒留袖から仕立てたパーティードレス（Party dress-B）",
+      "catch": "裾模様の花をそのまま残した、ケープ袖のドレス。",
+      "detail": "天野屋呉服店の「きもの Re: クロース」。一着の着物をほどいて仕立て直した、世界にひとつだけの服です（在庫1点）。古い着物の生地を使っているため、小さなシミや色の濃淡がある場合があります。採寸表は準備中です。お手入れはクリーニングをおすすめします。",
+      "images": [
+        "image/amanoya-party-b-after.jpg",
+        "image/amanoya-party-b-kimono.jpg"
+      ],
+      "before": {
+        "image": "image/amanoya-party-b-kimono.jpg",
+        "label": "黒留袖"
+      }
+    },
+    {
+      "maker": "amanoya-gofuku",
+      "group": "wear",
+      "category": "着物リメイク服",
+      "status": "soon",
+      "price": null,
+      "stock": 1,
+      "ship": "常温",
+      "unit": "1点のみ・サイズM（身長156〜162cmの方が目安）",
+      "id": "amanoya-casual-a",
+      "name": "小紋から仕立てたワンピース（Casual dress-A）",
+      "catch": "総柄の小紋を、街に出かけたくなる一着に。",
+      "detail": "天野屋呉服店の「きもの Re: クロース」。一着の着物をほどいて仕立て直した、世界にひとつだけの服です（在庫1点）。古い着物の生地を使っているため、小さなシミや色の濃淡がある場合があります。採寸表は準備中です。お手入れはクリーニングをおすすめします。",
+      "images": [
+        "image/amanoya-casual-a-after.jpg",
+        "image/amanoya-casual-a-kimono.jpg"
+      ],
+      "before": {
+        "image": "image/amanoya-casual-a-kimono.jpg",
+        "label": "小紋の着物"
+      }
+    },
+    {
+      "maker": "amanoya-gofuku",
+      "group": "wear",
+      "category": "着物リメイク服",
+      "status": "soon",
+      "price": null,
+      "stock": 1,
+      "ship": "常温",
+      "unit": "1点のみ・サイズM（身長156〜162cmの方が目安）",
+      "id": "amanoya-casual-b",
+      "name": "縞の着物から仕立てたワンピース（Casual dress-B）",
+      "catch": "淡い縞の着物を、軽やかなワンピースに。",
+      "detail": "天野屋呉服店の「きもの Re: クロース」。一着の着物をほどいて仕立て直した、世界にひとつだけの服です（在庫1点）。古い着物の生地を使っているため、小さなシミや色の濃淡がある場合があります。採寸表は準備中です。お手入れはクリーニングをおすすめします。",
+      "images": [
+        "image/amanoya-casual-b-after.jpg",
+        "image/amanoya-casual-b-kimono.jpg"
+      ],
+      "before": {
+        "image": "image/amanoya-casual-b-kimono.jpg",
+        "label": "縞の着物"
+      }
+    },
+    {
+      "maker": "amanoya-gofuku",
+      "group": "wear",
+      "category": "着物リメイク服",
+      "status": "soon",
+      "price": null,
+      "stock": 1,
+      "ship": "常温",
+      "unit": "1点のみ・サイズM（身長156〜162cmの方が目安）",
+      "id": "amanoya-skirt-a",
+      "name": "格子の着物から仕立てたロングスカート（Long skirt-A）",
+      "catch": "赤と黒の格子を、冬に合うロングスカートに。",
+      "detail": "天野屋呉服店の「きもの Re: クロース」。一着の着物をほどいて仕立て直した、世界にひとつだけの服です（在庫1点）。古い着物の生地を使っているため、小さなシミや色の濃淡がある場合があります。採寸表は準備中です。お手入れはクリーニングをおすすめします。",
+      "images": [
+        "image/amanoya-skirt-a-after.jpg",
+        "image/amanoya-skirt-a-kimono.jpg"
+      ],
+      "before": {
+        "image": "image/amanoya-skirt-a-kimono.jpg",
+        "label": "格子の着物"
+      }
     },
     {
       "id": "test-a-1",
