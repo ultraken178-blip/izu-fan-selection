@@ -59,6 +59,8 @@
     if (p.images && p.images.length) return '<img src="' + esc(p.images[i || 0]) + '" alt="' + esc(p.name) + '" loading="lazy">';
     return fabric(p.pattern, p.tone, CAT_KANJI[p.category] || '品');
   }
+  function priceHTML(p) { return typeof p.price === 'number' ? '<div class="price">¥' + yen(p.price) + '<small>税込</small></div>' : '<div class="price tbd">価格は準備中</div>'; }
+  function beforeImg(p) { return p.before && typeof p.before.image === 'string' ? p.before.image : ''; }
   function face(m) { return m.photo ? '<img src="' + esc(m.photo) + '" alt="" loading="lazy">' : fabric(m.pattern, 'ai', ''); }
 
   /* ---------- カート（このブラウザに保存） ---------- */
@@ -100,10 +102,12 @@
   function card(p) {
     var m = maker(p.maker) || {};
     var badgeHTML = p.status === 'soon' ? '<span class="badge">準備中</span>' : p.status === 'sold' ? '<span class="badge">売り切れ</span>' : p.stock === 1 ? '<span class="badge shu">一点もの</span>' : '';
-    return '<a class="item-card reveal" href="' + href('item', p.id) + '"><div class="ph">' + media(p) + badgeHTML + '</div>' +
+    var bi = beforeImg(p);
+    return '<a class="item-card reveal" href="' + href('item', p.id) + '"><div class="ph">' + media(p) + badgeHTML +
+      (bi ? '<span class="before-pip"><img src="' + esc(bi) + '" alt="" loading="lazy"><span>元の着物</span></span>' : '') + '</div>' +
       '<div class="tagrow"><span class="tag">' + esc(p.category) + '</span><span class="tag">' + esc((C.regions[m.region] || {}).name || '') + '</span></div>' +
       '<h3>' + esc(p.name) + '</h3><div class="by">' + esc(m.name) + '</div>' +
-      '<div class="price">¥' + yen(p.price) + '<small>税込</small></div></a>';
+      priceHTML(p) + '</a>';
   }
   /* 作り手のバナー（写真の上に、ひとこと・名前・ローマ字を重ねる。クリックで作り手のページへ） */
   function makerLines(m) {
@@ -175,8 +179,9 @@
       });
       var rank = function (p) { return p.status === 'on' ? 0 : 1; };
       list.sort(function (a, b) {
-        if (state.sort === 'low') return a.price - b.price;
-        if (state.sort === 'high') return b.price - a.price;
+        var pa = typeof a.price === 'number' ? a.price : Infinity, pb = typeof b.price === 'number' ? b.price : Infinity;
+        if (state.sort === 'low') return pa === pb ? 0 : pa < pb ? -1 : 1;
+        if (state.sort === 'high') return pa === pb ? 0 : pa > pb ? -1 : 1;
         return rank(a) - rank(b);
       });
       grid.innerHTML = itemsHTML(list);
@@ -220,9 +225,14 @@
       (imgs.length > 1 ? '<div class="thumbs">' + imgs.map(function (s, i) { return '<button type="button" data-i="' + i + '" aria-current="' + (i === 0) + '" aria-label="画像' + (i + 1) + '"><img src="' + esc(s) + '" alt=""></button>'; }).join('') + '</div>' : '') + '</div>' +
       '<div class="buy"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">' + esc(p.category) + '</span><span class="tag">' + esc((C.regions[m.region] || {}).name) + '・' + esc(m.city) + '</span>' + (p.stock === 1 ? '<span class="tag" style="color:var(--shu);border-color:var(--shu)">一点もの</span>' : '') + '</div>' +
       '<h1>' + esc(p.name) + '</h1><p class="catch">' + esc(p.catch) + '</p>' +
-      '<div class="price">¥' + yen(p.price) + '<small>税込</small></div>' +
+      priceHTML(p) +
       '<dl class="specs"><dt>内容</dt><dd>' + esc(p.unit) + '</dd><dt>お届け</dt><dd>' + esc(p.ship) + '便／作り手から直接お届けします</dd><dt>送料</dt><dd>' + esc(C.shipping.note) + '</dd><dt>作り手</dt><dd><a href="' + href('maker', m.id) + '">' + esc(m.name) + '</a></dd></dl>' +
       buy + '<p class="note" style="margin-top:18px">' + esc(p.detail) + '</p></div>' +
+      (beforeImg(p) ? '<section class="ba"><span class="eyebrow">BEFORE / AFTER</span><h2>この着物から、仕立て直しました</h2>' +
+        '<div class="ba-row"><figure><img src="' + esc(beforeImg(p)) + '" alt="仕立て直す前の' + esc(p.before.label || '着物') + '" loading="lazy"><figcaption><b>BEFORE</b>' + esc(p.before.label || 'もとの着物') + '</figcaption></figure>' +
+        '<span class="ba-arrow" aria-hidden="true">→</span>' +
+        '<figure><img src="' + esc(imgs[0] || '') + '" alt="' + esc(p.name) + '" loading="lazy"><figcaption><b>AFTER</b>' + esc(p.name) + '</figcaption></figure></div>' +
+        '<p class="note">一着の着物をほどき、柄の位置を見極めて仕立て直しています。同じものは、ふたつとありません。</p></section>' : '') +
       '<section class="maker-box"><div class="face">' + face(m) + '</div><div><span class="eyebrow">MAKER</span><h2>' + esc(m.name) + '</h2>' +
       '<p>' + esc(m.story) + '</p><a class="btn" href="' + href('maker', m.id) + '">作り手のページへ</a></div><p class="q">' + esc(m.quote) + '</p></section>';
     root.addEventListener('click', function (e) {
