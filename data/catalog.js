@@ -99,19 +99,6 @@ window.CATALOG = {
       "photo": "image/hero-fuji.jpg",
       "pattern": "seigaiha",
       "test": true
-    },
-    {
-      "id": "m-20261205-d399",
-      "name": "【テスト】申し込みの試験",
-      "region": "izu",
-      "city": "",
-      "craft": "",
-      "quote": "",
-      "story": "",
-      "photo": "",
-      "pattern": "seigaiha",
-      "instagram": "",
-      "joinNo": "20261205-122625-d399"
     }
   ],
   "products": [
