@@ -2,6 +2,6 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>出品者ログイン</title>
 <script>
-// 準備中のあいだだけ：メールの設定リンク（#t=…）をプレビューの管理画面へ渡す。公開時はこのファイルごと main に置き換わる。
-(function(){var h=location.hash;location.replace(/^#t=[0-9a-f]{20,}$/.test(h)?'/p-e9e02f5ad3dc/manage.html'+h:'/');})();
+// 準備中のあいだだけ：メールのリンク（設定・確認・注文）やLINEから戻るときに、プレビューのマイページへ渡す。公開時はこのファイルごと main に置き換わる。
+(function(){var h=location.hash;location.replace('/p-e9e02f5ad3dc/manage.html'+(/^#(t=[0-9a-f]{40}|v=[0-9a-f]{40}|orders|line-[0-9a-f]{40}|line-ng)$/.test(h)?h:''));})();
 </script></head><body></body></html>

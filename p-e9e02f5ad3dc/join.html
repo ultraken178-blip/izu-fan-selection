@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#F4EEE3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho+B1:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261205d">
+<link rel="stylesheet" href="assets/style.css?v=20261205e">
 </head>
 <body>
 <div class="sample-bar">ただいま公開準備中です。商品の販売はまだ始まっていません。</div>
@@ -74,10 +74,10 @@
   <section class="sec" style="padding-top:0">
     <div class="sec-head"><span class="en">FLOW</span><h2>出品までの流れ</h2></div>
     <ol class="steps">
-      <li><span class="num">01</span><b>お申し込み</b>下のフォームから。STANDARD・PREMIUMは続けてカードでお支払い。</li>
-      <li><span class="num">02</span><b>運営が確認</b>2営業日以内に内容と書類を確かめ、ログインのパスワード設定のご案内をメールでお送りします。</li>
-      <li><span class="num">03</span><b>ご自身で出品</b>ご自身で決めたメールアドレスとパスワードで「出品者ログイン」に入り、写真・商品名・価格を入れて送るだけ。STANDARD・PREMIUMは、撮影や紹介文づくりもお手伝いします。</li>
-      <li><span class="num">04</span><b>確認して掲載</b>運営が品を確かめてから載せます。注文が入ったら、ご自身で発送していただきます。</li>
+      <li><span class="num">01</span><b>お申し込み</b>下のフォームから。マイページのパスワードもここで決めます。届いた確認メールのリンクを開くと、審査に進みます。STANDARD・PREMIUMは続けてカードでお支払い。</li>
+      <li><span class="num">02</span><b>運営が確認</b>2営業日以内に内容と書類を確かめます。審査の状況はマイページで見られ、終わったらメールでお知らせします。</li>
+      <li><span class="num">03</span><b>ご自身で出品</b>お申し込みのときのメールアドレスとパスワードで「出品者ログイン」に入り、写真・商品名・価格を入れて送るだけ。STANDARD・PREMIUMは、撮影や紹介文づくりもお手伝いします。</li>
+      <li><span class="num">04</span><b>確認して掲載・売れたらお知らせ</b>運営が品を確かめてから載せます。注文が入ったら、メール（LINEとつなげばLINEにも）でお知らせします。ご自身で発送していただきます。</li>
     </ol>
     <div class="payout reveal" style="margin-top:28px;background:var(--paper);padding:24px 26px;border-top:3px solid var(--line)">
       <h3 style="margin:0 0 10px;font-size:17px;letter-spacing:.08em">売上のお支払い</h3>
@@ -91,13 +91,16 @@
     </div>
   </section>
   <section class="sec" id="apply" style="padding-top:0;scroll-margin-top:80px">
-    <div class="sec-head"><span class="en">APPLY</span><h2>出品のお申し込み</h2><p class="lead">プランを選んで、必要事項を入力してください。STANDARD・PREMIUMは、送信のあとにカードのお支払い画面へ進みます。2営業日以内に担当からご連絡します。</p></div>
+    <div class="sec-head"><span class="en">APPLY</span><h2>出品のお申し込み</h2><p class="lead">プランを選んで、必要事項を入力してください。送信すると、確認のメールが届きます。メールのリンクを開くとお申し込みが審査に進み、マイページで審査の状況を見られます。STANDARD・PREMIUMは、送信のあとにカードのお支払い画面へ進みます。</p></div>
     <form class="form" id="early-form" data-endpoint="https://script.google.com/macros/s/AKfycbxg6iNWFrZCdZdwyvbJ46pFObkCMlNFdLEjkuC2Zvzq2sGRwvyRjoOYv5K5_EEY5Y0f7g/exec">
       <div class="field"><label class="lbl" for="f-kind">お申し込みの内容<em>必須</em></label>
         <select id="f-kind" name="kind"><option value="EC出品 FREE">FREE（月0円・販売手数料15%）</option><option value="EC出品 STANDARD" selected>STANDARD（月3,000円・販売手数料10%）</option><option value="EC出品 PREMIUM">PREMIUM（月8,000円・販売手数料7%）</option></select></div>
       <div class="field"><label class="lbl" for="f-company">会社名・屋号<em>必須</em></label><input id="f-company" required name="company" autocomplete="organization"></div>
       <div class="field"><label class="lbl" for="f-name">お名前<em>必須</em></label><input id="f-name" required name="name" autocomplete="name"></div>
-      <div class="field"><label class="lbl" for="f-email">メールアドレス<em>必須</em></label><input id="f-email" required type="email" name="email" autocomplete="email"></div>
+      <div class="field"><label class="lbl" for="f-email">メールアドレス<em>必須</em></label><input id="f-email" required type="email" name="email" autocomplete="username"></div>
+      <div class="field"><label class="lbl" for="f-pw">マイページのパスワード<em>必須</em></label><input id="f-pw" required type="password" name="password" minlength="8" maxlength="100" autocomplete="new-password">
+        <p class="note" style="margin:6px 0 0">8文字以上。このメールアドレスとパスワードで、マイページ（審査の状況・出品・注文）にログインします。</p></div>
+      <div class="field"><label class="lbl" for="f-pw2">パスワード（確認のため、もう一度）<em>必須</em></label><input id="f-pw2" required type="password" name="password2" maxlength="100" autocomplete="new-password"></div>
       <div class="field"><label class="lbl" for="f-tel">電話番号</label><input id="f-tel" name="tel" type="tel" autocomplete="tel"></div>
       <div class="field"><label class="lbl" for="f-address">所在地（静岡県内）<em>必須</em></label>
         <div class="pref-in"><span>静岡県</span><input id="f-address" required name="address" maxlength="110" placeholder="例：三島市一番町1-1" autocomplete="off"></div>
@@ -158,7 +161,7 @@
   <div class="wrap copy"><span>© <span id="year">2026</span> MACHI NO PRODUCERS Inc.</span><span>SHIZUOKA ・ IZU ・ SURUGA ・ TOTOMI</span></div>
 </footer>
 <script src="data/catalog.js"></script>
-<script src="assets/app.js?v=20261205d"></script>
+<script src="assets/app.js?v=20261205e"></script>
 <script>
 (function(){
   var inp=document.getElementById('ec-photos'),box=document.getElementById('ec-thumbs'),note=document.getElementById('ec-photo-note');
@@ -225,6 +228,8 @@
     f.addEventListener('submit',function(e){
       e.preventDefault();
       if(sending||!f.reportValidity())return;
+      if(f.elements.password.value.length<8){say('パスワードは8文字以上にしてください。',true);f.elements.password.focus();return;}
+      if(f.elements.password.value!==f.elements.password2.value){say('確認のパスワードが一致しません。',true);f.elements.password2.focus();return;}
       if(!f.elements.noInstagram.checked&&!f.elements.instagram.value.trim()){say('Instagramのアカウントを入れてください。お持ちでなければ「持っていない」にチェックしてください。',true);f.elements.instagram.focus();return;}
       var ep=f.getAttribute('data-endpoint');
       if(!ep){say('試作のため、送信先はまだつながっていません。本番では、この内容と画像'+(files.length?'（'+files.length+'枚）':'')+'がGoogleドライブに保存され、担当に届きます。');return;}
@@ -236,7 +241,7 @@
         return b64(o.blob).then(function(d){return {name:o.name,type:o.type,data:d};});
       });}));}).then(function(photos){
         return fetch(ep,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({
-          kind:el.kind.value,company:el.company.value,name:el.name.value,email:el.email.value,tel:el.tel.value,
+          kind:el.kind.value,company:el.company.value,name:el.name.value,email:el.email.value,password:el.password.value,tel:el.tel.value,
           items:el.items.value,msg:el.msg.value,agree:el.agree.checked,website:el.website.value,photos:photos,
           bank:el.bank.value,branch:el.branch.value,acctType:el.acctType.value,acctNo:el.acctNo.value,holder:el.holder.value,
           address:el.address.value,goods:(f.querySelector('input[name=goods]:checked')||{}).value||'',used:el.used.checked,docs:docs,
@@ -245,8 +250,9 @@
         if(!j.ok){var er=new Error(j.error||'送信に失敗しました。');er.user=true;throw er;}
         var pay={'EC出品 STANDARD':'https://buy.stripe.com/aFa6oJ1IycPAdTf2uZbQY05','EC出品 PREMIUM':'https://buy.stripe.com/aFadRbevk5n82ax8TnbQY06'}[el.kind.value],mail=el.email.value;
         f.reset();files.length=0;render();showDocs();ig.disabled=false;
-        if(pay){say('お申し込みを受け付けました（受付番号 '+j.id+'）。続けて、カードのお支払い画面へ移ります…');setTimeout(function(){location.href=pay+'?prefilled_email='+encodeURIComponent(mail)+'&client_reference_id='+String(j.id).replace(/[^A-Za-z0-9_-]/g,'_');},1200);return;}
-        say('お申し込みを受け付けました（受付番号 '+j.id+'）。2営業日以内に担当からご連絡します。');
+        var vmsg='「'+mail+'」に確認のメールをお送りしました。メールのリンクを開くと、お申し込みが審査に進みます（72時間以内）。届かないときは、迷惑メールのフォルダもご確認ください。';
+        if(pay){say('お申し込みを受け付けました（受付番号 '+j.id+'）。'+vmsg+' 続けて、カードのお支払い画面へ移ります…');setTimeout(function(){location.href=pay+'?prefilled_email='+encodeURIComponent(mail)+'&client_reference_id='+String(j.id).replace(/[^A-Za-z0-9_-]/g,'_');},4000);return;}
+        say('お申し込みを受け付けました（受付番号 '+j.id+'）。'+vmsg+' 審査が終わったら、メールでお知らせします。');
       }).catch(function(err){
         say(err&&err.user?err.message:'送信できませんでした。通信状況を確かめて、もう一度お試しください。',true);
       }).then(function(){sending=false;btn.disabled=false;btn.textContent=label;});
