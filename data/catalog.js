@@ -66,6 +66,30 @@ window.CATALOG = {
       "story": "三島の馬鈴薯、函南のマンゴー、熱海の塩、天城の本わさび、東伊豆のくろもじと熱海の椿油。伊豆の素材と、その土地の作り手と手を組んで、ジェラートに仕立てました。",
       "photo": "image/izufan-gelato-1.jpg",
       "pattern": "seigaiha"
+    },
+    {
+      "id": "test-maker-a",
+      "name": "【テスト】作り手A",
+      "region": "suruga",
+      "city": "テスト市",
+      "craft": "テスト",
+      "quote": "決済の試験用です。",
+      "story": "カード決済の試験のための作り手です。公開前に必ず消します。",
+      "photo": "image/hero-fuji.jpg",
+      "pattern": "seigaiha",
+      "test": true
+    },
+    {
+      "id": "test-maker-b",
+      "name": "【テスト】作り手B",
+      "region": "suruga",
+      "city": "テスト町",
+      "craft": "テスト",
+      "quote": "決済の試験用です。",
+      "story": "カード決済の試験のための作り手です。公開前に必ず消します。",
+      "photo": "image/hero-fuji.jpg",
+      "pattern": "seigaiha",
+      "test": true
     }
   ],
   "products": [
@@ -88,6 +112,60 @@ window.CATALOG = {
         "image/izufan-gelato-4.jpg",
         "image/izufan-gelato-5.jpg",
         "image/izufan-gelato-6.jpg"
+      ]
+    },
+    {
+      "id": "test-a-1",
+      "maker": "test-maker-a",
+      "group": "eat",
+      "category": "スイーツ",
+      "status": "on",
+      "sample": true,
+      "test": true,
+      "name": "【テスト】商品A-1",
+      "price": 1000,
+      "unit": "1点",
+      "catch": "決済の試験用の商品です。",
+      "detail": "カード決済の試験のための商品です。お届けはしません。",
+      "ship": "常温",
+      "images": [
+        "image/hero-fuji.jpg"
+      ]
+    },
+    {
+      "id": "test-a-2",
+      "maker": "test-maker-a",
+      "group": "eat",
+      "category": "スイーツ",
+      "status": "on",
+      "sample": true,
+      "test": true,
+      "name": "【テスト】商品A-2",
+      "price": 2000,
+      "unit": "1点",
+      "catch": "決済の試験用の商品です。",
+      "detail": "カード決済の試験のための商品です。お届けはしません。",
+      "ship": "常温",
+      "images": [
+        "image/hero-fuji.jpg"
+      ]
+    },
+    {
+      "id": "test-b-1",
+      "maker": "test-maker-b",
+      "group": "eat",
+      "category": "スイーツ",
+      "status": "on",
+      "sample": true,
+      "test": true,
+      "name": "【テスト】商品B-1",
+      "price": 1500,
+      "unit": "1点",
+      "catch": "決済の試験用の商品です。",
+      "detail": "カード決済の試験のための商品です。お届けはしません。",
+      "ship": "冷蔵",
+      "images": [
+        "image/hero-fuji.jpg"
       ]
     }
   ]
