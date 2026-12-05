@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#F4EEE3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho+B1:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261205b">
+<link rel="stylesheet" href="assets/style.css?v=20261205c">
 </head>
 <body>
 <div class="sample-bar">ただいま公開準備中です。商品の販売はまだ始まっていません。</div>
@@ -75,7 +75,7 @@
   <div class="wrap copy"><span>© <span id="year">2026</span> MACHI NO PRODUCERS Inc.</span><span>SHIZUOKA ・ IZU ・ SURUGA ・ TOTOMI</span></div>
 </footer>
 <script src="data/catalog.js"></script>
-<script src="assets/app.js?v=20261205b"></script>
+<script src="assets/app.js?v=20261205c"></script>
 <script>
 (function(){
   var EP='https://script.google.com/macros/s/AKfycbxg6iNWFrZCdZdwyvbJ46pFObkCMlNFdLEjkuC2Zvzq2sGRwvyRjoOYv5K5_EEY5Y0f7g/exec';
@@ -148,8 +148,8 @@
       var body='';
       if(o.state==='承認待ち')body='<p class="mo-due">'+when(o.due)+' までにお返事ください</p><div class="mi-acts"><button type="button" class="btn btn-solid" data-op="approve">承認する（お受けする）</button><button type="button" class="btn" data-op="decline">お断りする</button></div>';
       else if(o.state==='承認')body='<p class="note" style="margin:0">承認しました。ほかの作り手の返事を待っています。そろうと請求が確定し、お届け先が表示されます。</p>';
-      else if(o.state==='発送待ち')body=(o.to?'<dl class="mo-to"><dt>お届け先</dt><dd>'+esc(o.to.address)+'</dd><dt>お名前</dt><dd>'+esc(o.to.name)+' 様</dd><dt>電話</dt><dd>'+esc(o.to.phone)+'</dd></dl>':'')+
-        '<div class="mi-left-edit"><label>運送会社と追跡番号<input type="text" maxlength="80" placeholder="例：ヤマト 1234-5678-9012"></label><button type="button" class="btn btn-solid" data-op="ship">発送しました</button></div>';
+      else if(o.state==='発送待ち')body=(o.to?'<dl class="mo-to"><dt>お届け先</dt><dd>'+esc(String(o.to.address||'').replace(/\s*（[^（）]*様）\s*$/,''))+'</dd><dt>お名前</dt><dd>'+esc(o.to.name)+' 様</dd><dt>電話</dt><dd>'+esc(String(o.to.phone||'').replace(/^\+81\s*/,'0'))+'</dd></dl>':'')+
+        '<div class="mi-left-edit mo-ship"><label>運送会社と追跡番号<input type="text" maxlength="80" placeholder="例：ヤマト 1234-5678-9012"></label><button type="button" class="btn btn-solid" data-op="ship">発送しました</button></div>';
       else if(o.state==='発送済み')body='<p class="note" style="margin:0">発送済み（'+esc(o.tracking)+'）</p>';
       else body='<p class="note" style="margin:0">'+(o.state==='期限切れ'?'返事の期限を過ぎたため、お断り扱いになりました。':'この注文はお受けしていません。')+'お客さまには請求されず、在庫は元に戻りました。</p>';
       card.innerHTML='<div class="mo-head"><span class="mi-st '+(OST[o.state]||'st-soon')+'">'+esc(o.state==='承認'?'承認済み（確定待ち）':o.state)+'</span><b>'+esc(o.no)+'</b>'+(o.test?'<small class="mo-test">テスト</small>':'')+'</div>'+
