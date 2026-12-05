@@ -29,7 +29,7 @@
 </div></header>
 <main>
 <div class="wrap">
-<div class="page-head"><span class="en">MY PAGE</span><h1>出品者の管理画面</h1><p>出品している商品の売り切れ・一時停止・在庫、<br>内容や価格の変更をここから行えます。</p></div>
+<div class="page-head"><span class="en">MY PAGE</span><h1>マイページ</h1><p>出品している商品の売り切れ・一時停止・在庫、<br>内容や価格の変更、ご注文の承認をここから行えます。</p></div>
   <section class="sec mng" style="padding-top:clamp(16px,3vw,32px)">
     <form class="form mng-login" id="m-login" novalidate hidden>
       <div class="field"><label class="lbl" for="m-email">メールアドレス</label><input id="m-email" type="email" required autocomplete="username" maxlength="120"></div>
@@ -54,6 +54,13 @@
       <button class="btn btn-solid block" type="submit">決めてログインする</button>
       <p class="msg form-msg" id="m-setpw-msg" hidden></p>
     </form>
+    <div id="m-apply" hidden>
+      <div class="mng-top"><div><b id="a-name"></b><span id="a-plan"></span></div></div>
+      <div class="ap-state" id="a-state"></div>
+      <dl class="ap-info"><dt>受付番号</dt><dd id="a-no"></dd><dt>お申し込み</dt><dd id="a-at"></dd><dt>書類</dt><dd id="a-docs"></dd></dl>
+      <p class="note" style="margin-top:20px">お申し込みの内容を直したいとき・ご質問は、確認メールにご返信ください。</p>
+      <p class="note" style="margin-top:28px"><button type="button" class="linkish" data-logout>ログアウト</button></p>
+    </div>
     <div id="m-app" hidden>
       <div class="mng-top">
         <div><b id="m-name"></b><span id="m-plan"></span></div>
@@ -72,7 +79,13 @@
       <p class="note">変更はサイトに1〜2分で反映されます。「残りの数」は、このサイトで売る分の数です（店頭と分けて決めてください）。空にすると数の上限はありません。</p>
       <div class="mng-items" id="m-items"></div>
       <p class="note" id="m-empty" hidden>まだ載っている商品はありません。「新しい商品を出品する」から送ってください。担当が確認してから載せます。</p>
-      <p class="note" style="margin-top:28px"><button type="button" class="linkish" id="m-logout">ログアウト</button>（共用のパソコンなどでは、使い終わったらログアウトしてください）</p>
+      <h2 class="mng-h" id="notify">お知らせの受け取り</h2>
+      <p class="note">ご注文が入ったとき・返事の期限が近いとき・確定して発送をお願いするときに、お知らせします。LINEには、お客さまの住所などは載せません。</p>
+      <div class="mng-notify">
+        <div class="row"><b>メール</b><span id="n-email"></span></div>
+        <div class="row"><b>LINE</b><span id="n-line"></span></div>
+      </div>
+      <p class="note" style="margin-top:28px"><button type="button" class="linkish" data-logout>ログアウト</button>（共用のパソコンなどでは、使い終わったらログアウトしてください）</p>
     </div>
     <p class="note" id="m-loading" style="text-align:center">読み込んでいます…</p>
   </section>
@@ -103,14 +116,15 @@
   var yen=function(n){return Number(n||0).toLocaleString('ja-JP')+'円';};
   try{key=localStorage.getItem(KEY)||'';}catch(e){}
   var hk=/[#&]k=([0-9A-Za-z-]{8,20})/.exec(location.hash||''),ht=/[#&]t=([0-9a-f]{40})/.exec(location.hash||''),token=ht?ht[1]:'';
-  if(ht){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+  var hv=/[#&]v=([0-9a-f]{40})/.exec(location.hash||''),hl=/^#line-([0-9a-f]{40}|ng)$/.exec(location.hash||'');
+  if(ht||hv||hl){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
   if(hk){key=hk[1].toUpperCase();try{localStorage.setItem(KEY,key);}catch(e){}try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
   var call=function(o){o.key=key;return fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json();}).catch(function(){return {ok:false,error:'通信できませんでした。電波の状況を確かめて、もう一度お試しください。'};});};
   var say=function(t,good){var m=$('m-msg');m.textContent=t;m.className='msg'+(good?' ok':'');m.hidden=false;m.scrollIntoView({block:'nearest'});};
   var STATUS={on:['販売中','st-on'],soon:['一時停止中','st-soon'],sold:['売り切れ','st-sold']};
   var items=[];
   var FORMS=['m-login','m-forgot','m-setpw'];
-  var showForm=function(id,err,good){$('m-loading').hidden=true;$('m-app').hidden=true;FORMS.forEach(function(f){$(f).hidden=f!==id;});
+  var showForm=function(id,err,good){$('m-loading').hidden=true;$('m-app').hidden=true;$('m-apply').hidden=true;FORMS.forEach(function(f){$(f).hidden=f!==id;});
     var m=$(id+'-msg');if(err){m.textContent=err;m.className='msg form-msg'+(good?' ok':'');m.hidden=false;}else m.hidden=true;
     document.querySelector('.page-head h1').textContent=id==='m-login'?'出品者ログイン':id==='m-forgot'?'パスワードの設定':'パスワードを決める';};
   var showLogin=function(err){showForm('m-login',err);};
@@ -194,10 +208,35 @@
     if(!j.ok){$('m-orders-empty').hidden=false;$('m-orders-empty').textContent=j.shop?(j.error||'注文を読み込めませんでした。'):'注文の受け付けは、まだ始まっていません。';return;}
     renderOrders(j.orders||[]);if(location.hash==='#orders')$('orders').scrollIntoView();
   });};
+  var showApply=function(a){
+    $('m-loading').hidden=true;FORMS.forEach(function(f){$(f).hidden=true;});$('m-app').hidden=true;$('m-apply').hidden=false;
+    document.querySelector('.page-head h1').textContent='マイページ';document.querySelector('.page-head p').hidden=true;
+    $('a-name').textContent=a.company+' さま';$('a-plan').textContent=a.plan+'プランでお申し込み';
+    $('a-no').textContent=a.no;$('a-at').textContent=a.at;$('a-docs').textContent=a.docs||'なし';
+    var st=$('a-state');st.className='ap-state'+(a.state==='ng'?' ng':'');
+    st.innerHTML=a.state==='ng'?'<b>今回は見送りとなりました</b>お申し込みいただき、ありがとうございました。くわしくは、担当からお送りしたメールをご覧ください。'
+      :'<b>審査中です</b>メールアドレスの確認が済み、お申し込みを受け付けました。2営業日ほどで、内容と書類を確かめてご連絡します。審査が終わると、このページで出品・注文の受け付けができるようになります。';
+  };
+  var lineBox=function(n){
+    $('n-email').textContent=(n&&n.email)||'（未登録）';
+    var el=$('n-line');
+    if(n&&n.line){el.innerHTML='<span class="on">つながっています</span> <button type="button" class="btn" id="n-off">LINEのお知らせをやめる</button>';}
+    else if(n&&n.lineReady){el.innerHTML='<span>まだつながっていません</span> <button type="button" class="btn btn-solid" id="n-on">LINEでつなぐ</button>';}
+    else{el.textContent='準備中です（いまはメールでお知らせします）';}
+    var on=$('n-on'),off=$('n-off');
+    if(on)on.addEventListener('click',function(){on.disabled=true;call({action:'linestart'}).then(function(j){if(!j.ok){on.disabled=false;say(j.error);return;}location.href=j.url;});});
+    if(off)off.addEventListener('click',function(){off.disabled=true;call({action:'lineoff'}).then(function(j){if(!j.ok){off.disabled=false;say(j.error);return;}say('LINEのお知らせをやめました。メールではこれまでどおりお知らせします。',true);lineBox({email:n.email,line:false,lineReady:n.lineReady});});});
+  };
   var load=function(){
     call({action:'my'}).then(function(j){
       if(!j.ok){showLogin(j.error);return;}
-      $('m-loading').hidden=true;FORMS.forEach(function(f){$(f).hidden=true;});$('m-app').hidden=false;document.querySelector('.page-head h1').textContent='出品者の管理画面';
+      if(j.upgrade){key=j.upgrade;try{localStorage.setItem(KEY,key);}catch(x){}load();return;} // 審査が終わった → 出品の画面へ
+      if(j.applicant){showApply(j.applicant);return;}
+      $('m-loading').hidden=true;FORMS.forEach(function(f){$(f).hidden=true;});$('m-apply').hidden=true;$('m-app').hidden=false;document.querySelector('.page-head h1').textContent='マイページ';document.querySelector('.page-head p').hidden=false;
+      lineBox(j.notify);
+      if(hl){var lc=hl[1];hl=null;
+        if(lc==='ng')say('LINEとはつながっていません。もう一度「LINEでつなぐ」を押してください。');
+        else call({action:'lineconfirm',code:lc}).then(function(r){if(!r.ok){say(r.error);return;}lineBox(r.notify);say(r.message,r.friend);});}
       $('m-name').textContent=j.maker.name+' さま';
       $('m-plan').textContent=j.maker.plan+'プラン（販売手数料 '+Math.round(j.maker.rate*100)+'%）';
       var pl=$('m-pending');pl.textContent='';
@@ -207,7 +246,6 @@
     });
   };
   var post=function(o){return fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json();}).catch(function(){return {ok:false,error:'通信できませんでした。電波の状況を確かめて、もう一度お試しください。'};});};
-  var busy=function(form,on){var b=form.querySelector('button[type=submit]');b.disabled=on;};
   var enter=function(k){key=k;try{localStorage.setItem(KEY,key);}catch(x){}FORMS.forEach(function(f){$(f).hidden=true;});$('m-loading').hidden=false;load();};
   $('m-login').addEventListener('submit',function(e){e.preventDefault();var f=e.target,em=$('m-email').value.trim(),pw=$('m-pw').value;
     if(!em||!pw){showForm('m-login','メールアドレスとパスワードを入れてください。');return;}
@@ -222,8 +260,11 @@
     busy(f,true);post({action:'setpw',token:token,email:em,password:pw}).then(function(j){busy(f,false);if(!j.ok){showForm('m-setpw',j.error);return;}if(j.confirm){token='';$('p-pw').value=$('p-pw2').value='';busy(f,true);showForm('m-setpw',j.message,true);return;}token='';$('p-pw').value=$('p-pw2').value='';enter(j.key);});});
   $('m-to-forgot').addEventListener('click',function(){$('f-email').value=$('m-email').value;showForm('m-forgot');});
   document.querySelectorAll('[data-to-login]').forEach(function(b){b.addEventListener('click',function(){showForm('m-login');});});
-  $('m-logout').addEventListener('click',function(){try{localStorage.removeItem(KEY);}catch(e){}key='';showLogin();});
-  if(token)showForm('m-setpw');else if(key)load();else showLogin();
+  document.querySelectorAll('[data-logout]').forEach(function(b){b.addEventListener('click',function(){try{localStorage.removeItem(KEY);}catch(e){}key='';showLogin();});});
+  if(hv){ // 申し込みの確認メールのリンク
+    $('m-loading').textContent='メールアドレスを確かめています…';
+    post({action:'verify',token:hv[1]}).then(function(j){$('m-loading').textContent='読み込んでいます…';if(!j.ok){showForm('m-login',j.error);return;}enter(j.key);});
+  }else if(token)showForm('m-setpw');else if(key)load();else showLogin();
 })();
 </script>
 </body>
