@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>出品者の管理画面｜しずおか作り手市場</title>
+<meta name="description" content="しずおか作り手市場の作り手さん向けの管理画面です。売り切れ・一時停止・在庫・内容の変更ができます。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4EEE3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho+B1:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261205c">
+</head>
+<body>
+<div class="sample-bar">ただいま公開準備中です。商品の販売はまだ始まっていません。</div>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="しずおか作り手市場 トップへ"><span class="seal" aria-hidden="true">作</span><span class="logo-text"><b>しずおか作り手市場</b><small>SHIZUOKA MAKERS</small></span></a>
+  <nav class="gnav" aria-label="メイン">
+    <div class="menu-panel">
+      <a class="nav-item" href="shop.html"><span>ITEM</span><small>商品一覧</small></a>
+      <a class="nav-item" href="makers.html"><span>MAKERS</span><small>作り手</small></a>
+      <a class="nav-item" href="index.html#story"><span>STORY</span><small>私たちについて</small></a>
+      <a class="nav-item" href="guide.html"><span>GUIDE</span><small>ご利用ガイド</small></a>
+      <a class="nav-item" href="join.html"><span>JOIN</span><small>出品したい方へ</small></a>
+    </div>
+    <a class="cart-link" href="cart.html" aria-label="カート"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cart-count" data-cart-count hidden>0</span></a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-label="メニュー"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>
+  </nav>
+</div></header>
+<main>
+<div class="wrap">
+<div class="page-head"><span class="en">MY PAGE</span><h1>出品者の管理画面</h1><p>出品している商品の売り切れ・一時停止・在庫、<br>内容や価格の変更をここから行えます。</p></div>
+  <section class="sec mng" style="padding-top:clamp(16px,3vw,32px)">
+    <form class="form mng-login" id="m-login" novalidate hidden>
+      <div class="field"><label class="lbl" for="m-key">出品キー</label><input id="m-key" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="例：AB3D5F7H9K">
+        <p class="note" style="margin:8px 0 0">メールやLINEでお送りしたリンクから開くと、出品キーは自動で入ります。</p></div>
+      <button class="btn btn-solid block" type="submit">管理画面を開く</button>
+      <p class="msg form-msg" id="m-login-msg" hidden></p>
+    </form>
+    <div id="m-app" hidden>
+      <div class="mng-top">
+        <div><b id="m-name"></b><span id="m-plan"></span></div>
+        <a class="btn btn-solid" href="sell.html">＋ 新しい商品を出品する</a>
+      </div>
+      <p class="msg" id="m-msg" hidden></p>
+      <div id="m-pending-box" hidden>
+        <h2 class="mng-h">確認待ち</h2>
+        <ul class="mng-pending" id="m-pending"></ul>
+      </div>
+      <h2 class="mng-h" id="orders">注文</h2>
+      <p class="note">ご注文が入ったら、<b>2日以内</b>に「承認する」か「お断りする」を押してください（過ぎると自動でお断り扱いになります）。お客さまのカードは仮押さえで、注文に入っている作り手全員の返事がそろうと、承認された分だけ請求が確定し、お届け先が表示されます。</p>
+      <div class="mng-orders" id="m-orders"></div>
+      <p class="note" id="m-orders-empty" hidden>まだ注文はありません。</p>
+      <h2 class="mng-h">出品中の商品</h2>
+      <p class="note">変更はサイトに1〜2分で反映されます。「残りの数」は、このサイトで売る分の数です（店頭と分けて決めてください）。空にすると数の上限はありません。</p>
+      <div class="mng-items" id="m-items"></div>
+      <p class="note" id="m-empty" hidden>まだ載っている商品はありません。「新しい商品を出品する」から送ってください。担当が確認してから載せます。</p>
+      <p class="note" style="margin-top:28px">別の出品者として開くときは <button type="button" class="linkish" id="m-logout">この端末から出品キーを消す</button></p>
+    </div>
+    <p class="note" id="m-loading" style="text-align:center">読み込んでいます…</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="fabric wave" data-pattern="seigaiha" data-tone="ai" aria-hidden="true"></div>
+  <div class="wrap cols">
+    <div>
+      <a class="logo" href="index.html"><span class="seal" aria-hidden="true">作</span><span class="logo-text"><b>しずおか作り手市場</b><small>SHIZUOKA MAKERS</small></span></a>
+      <p>伊豆・駿河・遠江。静岡でものをつくる人の品を、つくる人のことばと一緒にお届けするお店です。<br>運営：株式会社まちのプロデューサーズ（静岡県三島市）</p>
+    </div>
+    <div><h4>SHOP</h4><ul><li><a href="shop.html">商品一覧</a></li><li><a href="shop.html?group=eat">食す</a></li><li><a href="shop.html?group=wear">纏う</a></li><li><a href="cart.html">カート</a></li></ul></div>
+    <div><h4>ABOUT</h4><ul><li><a href="index.html#story">私たちについて</a></li><li><a href="makers.html">作り手</a></li><li><a href="join.html">出品したい方へ</a></li></ul></div>
+    <div><h4>GUIDE</h4><ul><li><a href="guide.html">ご利用ガイド</a></li><li><a href="guide.html#shipping">送料・お届け</a></li><li><a href="guide.html#return">返品・交換</a></li><li><a href="tokushoho.html">特定商取引法に基づく表記</a></li></ul></div>
+  </div>
+  <div class="wrap copy"><span>© <span id="year">2026</span> MACHI NO PRODUCERS Inc.</span><span>SHIZUOKA ・ IZU ・ SURUGA ・ TOTOMI</span></div>
+</footer>
+<script src="data/catalog.js"></script>
+<script src="assets/app.js?v=20261205c"></script>
+<script>
+(function(){
+  var EP='https://script.google.com/macros/s/AKfycbxg6iNWFrZCdZdwyvbJ46pFObkCMlNFdLEjkuC2Zvzq2sGRwvyRjoOYv5K5_EEY5Y0f7g/exec';
+  try{if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)&&localStorage.getItem('smk-ep'))EP=localStorage.getItem('smk-ep');}catch(e){} // 手元での確認用
+  var KEY='smk-sell-key',key='';
+  var $=function(id){return document.getElementById(id);};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  var yen=function(n){return Number(n||0).toLocaleString('ja-JP')+'円';};
+  try{key=localStorage.getItem(KEY)||'';}catch(e){}
+  var hk=/[#&]k=([0-9A-Za-z-]{8,20})/.exec(location.hash||'');
+  if(hk){key=hk[1].toUpperCase();try{localStorage.setItem(KEY,key);}catch(e){}try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+  var call=function(o){o.key=key;return fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json();}).catch(function(){return {ok:false,error:'通信できませんでした。電波の状況を確かめて、もう一度お試しください。'};});};
+  var say=function(t,good){var m=$('m-msg');m.textContent=t;m.className='msg'+(good?' ok':'');m.hidden=false;m.scrollIntoView({block:'nearest'});};
+  var STATUS={on:['販売中','st-on'],soon:['一時停止中','st-soon'],sold:['売り切れ','st-sold']};
+  var items=[];
+  var showLogin=function(err){$('m-loading').hidden=true;$('m-app').hidden=true;$('m-login').hidden=false;if(err){var m=$('m-login-msg');m.textContent=err;m.hidden=false;}};
+  var render=function(){
+    var box=$('m-items');box.textContent='';
+    $('m-empty').hidden=items.length>0;
+    items.forEach(function(it){
+      var st=STATUS[it.status]||['準備中','st-soon'];
+      var card=document.createElement('article');card.className='mng-item';
+      var acts=it.status==='on'?'<button type="button" class="btn" data-op="sold">売り切れにする</button><button type="button" class="btn" data-op="pause">一時停止する</button>':
+        (it.stopped?'<p class="note" style="margin:0">運営が販売を止めています。くわしくは担当にお問い合わせください。</p>':'<button type="button" class="btn btn-solid" data-op="resume">販売を再開する</button>');
+      card.innerHTML='<div class="mi-head">'+(it.image?'<img src="'+esc(it.image)+'" alt="" loading="lazy">':'<div class="mi-noimg"></div>')+
+        '<div class="mi-body"><span class="mi-st '+st[1]+'">'+st[0]+'</span><h3>'+esc(it.name)+'</h3><p class="mi-price">'+yen(it.price)+'<small>（税込）</small></p>'+
+        '<p class="mi-left">'+(it.left==null?'残りの数：上限なし':'残り <b>'+it.left+'</b> 点')+(it.sold?'（これまでに '+it.sold+' 点売れました）':'')+'</p></div></div>'+
+        '<div class="mi-acts">'+acts+'</div>'+
+        '<div class="mi-left-edit"><label>残りの数<input type="text" inputmode="numeric" maxlength="4" value="'+(it.left==null?'':it.left)+'" placeholder="上限なし"></label><button type="button" class="btn" data-op="left">数を保存</button></div>'+
+        '<details class="mi-change"><summary>商品名・価格・説明の変更を申請する</summary><form class="mi-form" novalidate>'+
+          '<label>商品名<input name="name" maxlength="60" value="'+esc(it.name)+'"></label>'+
+          '<label>販売価格（税込・円）<input name="price" inputmode="numeric" maxlength="9" value="'+esc(it.price)+'"></label>'+
+          '<label>内容量<input name="unit" maxlength="40" value="'+esc(it.unit)+'"></label>'+
+          '<label>ひとこと<input name="catch" maxlength="60" value="'+esc(it.catch)+'"></label>'+
+          '<label>説明<textarea name="detail" rows="5" maxlength="1500">'+esc(it.detail)+'</textarea></label>'+
+          '<label>担当へのメモ（任意）<textarea name="memo" rows="2" maxlength="500" placeholder="例：原材料の表示を直しました"></textarea></label>'+
+          '<p class="note" style="margin:0">担当が確認してからサイトに反映します。価格を上げるときは、理由をメモに書いてください。</p>'+
+          '<button type="submit" class="btn btn-solid">変更を申請する</button></form></details>';
+      card.addEventListener('click',function(e){
+        var b=e.target.closest('button[data-op]');if(!b)return;
+        var op=b.getAttribute('data-op'),o={action:'item',id:it.id,op:op};
+        if(op==='left')o.left=card.querySelector('.mi-left-edit input').value.trim();
+        if(op==='sold'&&!b.dataset.sure){b.dataset.sure='1';b.textContent='もう一度押すと売り切れにします';setTimeout(function(){delete b.dataset.sure;b.textContent='売り切れにする';},4000);return;}
+        busy(card,true);
+        call(o).then(function(j){busy(card,false);
+          if(!j.ok){say(j.error||'うまくいきませんでした。');return;}
+          for(var i=0;i<items.length;i++)if(items[i].id===it.id)items[i]=j.item;
+          render();say('「'+j.item.name+'」'+({sold:'を売り切れにしました',pause:'を一時停止にしました',resume:'を販売中に戻しました',left:'の残りの数を保存しました'}[op])+'。サイトには1〜2分で反映されます。',true);
+        });
+      });
+      card.querySelector('.mi-form').addEventListener('submit',function(e){
+        e.preventDefault();var f=e.target,o={action:'change',id:it.id};
+        ['name','price','unit','catch','detail','memo'].forEach(function(k){o[k]=f.elements[k].value;});
+        busy(card,true);
+        call(o).then(function(j){busy(card,false);
+          if(!j.ok){say(j.error||'うまくいきませんでした。');return;}
+          say('変更を申請しました（受付番号 '+j.no+'・'+(j.changed.join('・')||'メモ')+'）。担当が確認してから反映します。',true);load();
+        });
+      });
+      box.appendChild(card);
+    });
+  };
+  var busy=function(card,on){Array.prototype.forEach.call(card.querySelectorAll('button,input,textarea'),function(x){x.disabled=on;});card.classList.toggle('is-busy',on);};
+  var OST={'承認待ち':'st-soon','承認':'st-soon','発送待ち':'st-on','発送済み':'st-done','お断り':'st-sold','期限切れ':'st-sold','キャンセル':'st-sold'};
+  var when=function(ms){var d=new Date(ms);return (d.getMonth()+1)+'月'+d.getDate()+'日 '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2);};
+  var renderOrders=function(list){
+    var box=$('m-orders');box.textContent='';$('m-orders-empty').hidden=list.length>0;
+    list.forEach(function(o){
+      var card=document.createElement('article');card.className='mng-order';
+      var body='';
+      if(o.state==='承認待ち')body='<p class="mo-due">'+when(o.due)+' までにお返事ください</p><div class="mi-acts"><button type="button" class="btn btn-solid" data-op="approve">承認する（お受けする）</button><button type="button" class="btn" data-op="decline">お断りする</button></div>';
+      else if(o.state==='承認')body='<p class="note" style="margin:0">承認しました。ほかの作り手の返事を待っています。そろうと請求が確定し、お届け先が表示されます。</p>';
+      else if(o.state==='発送待ち')body=(o.to?'<dl class="mo-to"><dt>お届け先</dt><dd>'+esc(String(o.to.address||'').replace(/\s*（[^（）]*様）\s*$/,''))+'</dd><dt>お名前</dt><dd>'+esc(o.to.name)+' 様</dd><dt>電話</dt><dd>'+esc(String(o.to.phone||'').replace(/^\+81\s*/,'0'))+'</dd></dl>':'')+
+        '<div class="mi-left-edit mo-ship"><label>運送会社と追跡番号<input type="text" maxlength="80" placeholder="例：ヤマト 1234-5678-9012"></label><button type="button" class="btn btn-solid" data-op="ship">発送しました</button></div>';
+      else if(o.state==='発送済み')body='<p class="note" style="margin:0">発送済み（'+esc(o.tracking)+'）</p>';
+      else body='<p class="note" style="margin:0">'+(o.state==='期限切れ'?'返事の期限を過ぎたため、お断り扱いになりました。':'この注文はお受けしていません。')+'お客さまには請求されず、在庫は元に戻りました。</p>';
+      card.innerHTML='<div class="mo-head"><span class="mi-st '+(OST[o.state]||'st-soon')+'">'+esc(o.state==='承認'?'承認済み（確定待ち）':o.state)+'</span><b>'+esc(o.no)+'</b>'+(o.test?'<small class="mo-test">テスト</small>':'')+'</div>'+
+        '<p class="mo-items">'+esc(o.items)+'</p><p class="mo-sum">商品合計 '+yen(o.sub)+'　送料 '+yen(o.ship)+'</p>'+body;
+      card.addEventListener('click',function(e){
+        var b=e.target.closest('button[data-op]');if(!b)return;
+        var op=b.getAttribute('data-op'),q={action:'order',no:o.no,op:op};
+        if(op==='decline'&&!b.dataset.sure){b.dataset.sure='1';b.textContent='もう一度押すとお断りします';setTimeout(function(){delete b.dataset.sure;b.textContent='お断りする';},4000);return;}
+        if(op==='ship'){q.tracking=card.querySelector('input').value.trim();if(!q.tracking){say('運送会社と追跡番号を入れてください。');return;}}
+        busy(card,true);
+        call(q).then(function(j){busy(card,false);
+          if(!j.ok){say(j.error||'うまくいきませんでした。');return;}
+          renderOrders(j.orders||[]);say({approve:'承認しました。',decline:'お断りしました。お客さまには請求されません。',ship:'「発送しました」にしました。お客さまに追跡番号をお知らせしました。'}[op],true);
+        });
+      });
+      box.appendChild(card);
+    });
+  };
+  var loadOrders=function(){call({action:'orders'}).then(function(j){
+    if(!j.ok){$('m-orders-empty').hidden=false;$('m-orders-empty').textContent=j.shop?(j.error||'注文を読み込めませんでした。'):'注文の受け付けは、まだ始まっていません。';return;}
+    renderOrders(j.orders||[]);if(location.hash==='#orders')$('orders').scrollIntoView();
+  });};
+  var load=function(){
+    call({action:'my'}).then(function(j){
+      if(!j.ok){showLogin(j.error);return;}
+      $('m-loading').hidden=true;$('m-login').hidden=true;$('m-app').hidden=false;
+      $('m-name').textContent=j.maker.name+' さま';
+      $('m-plan').textContent=j.maker.plan+'プラン（販売手数料 '+Math.round(j.maker.rate*100)+'%）';
+      var pl=$('m-pending');pl.textContent='';
+      (j.pending||[]).forEach(function(p){var li=document.createElement('li');li.innerHTML='<span class="mi-st st-soon">'+esc(p.state)+'</span><b>'+esc(p.name)+'</b>'+(p.price?' '+yen(p.price):'')+'<small>'+esc(p.kind)+'・'+esc(p.no)+'</small>';pl.appendChild(li);});
+      $('m-pending-box').hidden=!(j.pending||[]).length;
+      items=j.items||[];render();loadOrders();
+    });
+  };
+  $('m-login').addEventListener('submit',function(e){e.preventDefault();key=$('m-key').value.trim().toUpperCase();if(!key)return;try{localStorage.setItem(KEY,key);}catch(x){}$('m-login').hidden=true;$('m-loading').hidden=false;load();});
+  $('m-logout').addEventListener('click',function(){try{localStorage.removeItem(KEY);}catch(e){}key='';showLogin();});
+  if(key)load();else showLogin();
+})();
+</script>
+</body>
+</html>
