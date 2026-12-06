@@ -47,7 +47,7 @@
         <div class="pthumbs" id="s-thumbs"></div>
         <p class="note" id="s-photo-note" aria-live="polite" style="margin:0"></p>
       </div>
-      <fieldset class="field ship-opts ai-opts"><legend class="lbl">写真のAI補正</legend>
+      <fieldset class="field ship-opts ai-opts" hidden><!-- 写真のAI補正：Gemini が有料のため、いまは使わない（使うときは hidden を外す） --><legend class="lbl">写真のAI補正</legend>
         <label><input type="radio" name="ai" value="1"> 希望する（背景をサイトの色にして、商品を正面に整えます）</label>
         <label><input type="radio" name="ai" value="0" checked> 希望しない（選んだ写真のまま出品します）</label>
         <p class="note" style="margin:0">希望すると、写真を選んだあとにAIが自動で整えて、すぐに表示します。気に入らなければ写真の下の「元に戻す」を押してください。商品そのもの（形・色・ラベル）は変えず、文字も足しません。ご自身で整えた写真をそのまま使ってもかまいません。</p></fieldset>
