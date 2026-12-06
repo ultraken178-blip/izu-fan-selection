@@ -147,13 +147,13 @@
       var a=file._ai,use=aiUse(file);
       var img=document.createElement('img');img.alt='写真'+(i+1)+(use?'（AI補正済み）':'');img.src=URL.createObjectURL(use?a.blob:file);img.onload=function(){URL.revokeObjectURL(img.src);};
       var x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','写真'+(i+1)+'を外す');
-      x.addEventListener('click',function(){files.splice(i,1);render();});
+      x.addEventListener('click',function(){if(sending)return;files.splice(i,1);render();});
       d.appendChild(img);d.appendChild(x);
       if(a&&aiOn()){
         var t=document.createElement('span');t.className='ai-tag'+(a.state==='err'?' bad':'');
         t.textContent=a.state==='busy'?'AI補正中…':a.state==='err'?'補正できず':a.off?'元の写真':'AI補正済み';d.appendChild(t);
         if(a.state==='done'){var u=document.createElement('button');u.type='button';u.className='ai-undo';u.textContent=a.off?'AIの写真にする':'元に戻す';
-          u.addEventListener('click',function(){a.off=!a.off;render();});d.appendChild(u);}
+          u.addEventListener('click',function(){if(sending)return;a.off=!a.off;render();});d.appendChild(u);}
       }
       box.appendChild(d);
     });
@@ -168,16 +168,19 @@
   var aiFix=function(file){
     if(!aiOn()||file._ai)return;
     if(!el.key.value.trim()){note.dataset.warn='1';note.textContent='AI補正は、出品者ログインのあとに使えます。';return;}
-    file._ai={state:'busy'};render();
+    var mine={state:'busy'};file._ai=mine;render();
+    var live=function(){return file._ai===mine&&files.indexOf(file)>=0&&aiOn();};
     shrink(file).then(b64).then(function(d){
+      if(!live()){var er=new Error('');er.skip=true;throw er;} // 外した写真・AIをやめたときは送らない
       return fetch(f.getAttribute('data-endpoint'),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'aifix',key:el.key.value,photo:{type:'image/jpeg',data:d}})});
     }).then(function(r){return r.json();}).then(function(j){
       if(!j.ok||!j.image)throw new Error(j.error||'AIでの補正がうまくいきませんでした。元の写真のまま出品できます。');
-      file._ai={state:'done',blob:fromB64(j.image.data,j.image.type)};
-    }).catch(function(e){file._ai={state:'err'};note.dataset.warn='1';note.textContent=(e&&e.message&&!/fetch/i.test(e.message))?e.message:'通信できませんでした。元の写真のまま出品できます。';}).then(render);
+      if(file._ai===mine)file._ai={state:'done',blob:fromB64(j.image.data,j.image.type)};
+    }).catch(function(e){if(e&&e.skip){if(file._ai===mine)file._ai=null;return;}if(file._ai!==mine||files.indexOf(file)<0)return;file._ai={state:'err'};note.dataset.warn='1';note.textContent=(e&&e.message&&!/fetch/i.test(e.message))?e.message:'通信できませんでした。元の写真のまま出品できます。';}).then(render);
   };
-  f.querySelectorAll('input[name=ai]').forEach(function(r){r.addEventListener('change',function(){files.forEach(aiFix);render();});});
+  f.querySelectorAll('input[name=ai]').forEach(function(r){r.addEventListener('change',function(){if(!aiOn())files.forEach(function(x){if(x._ai&&x._ai.state==='busy')x._ai=null;});files.forEach(aiFix);render();});});
   inp.addEventListener('change',function(){
+    if(sending){inp.value='';return;}
     var skipped=[];
     Array.prototype.forEach.call(inp.files,function(file){
       if(!/^image\//.test(file.type)&&!/\.(heic|heif)$/i.test(file.name)){skipped.push(file.name+'（画像ではありません）');return;}
@@ -204,6 +207,7 @@
   });};
   var b64=function(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(',')[1]||'');};r.onerror=rej;r.readAsDataURL(blob);});};
   var sending=false;
+  var lockPhotos=function(on){inp.disabled=on;f.querySelectorAll('input[name=ai]').forEach(function(r){r.disabled=on;});var pk=f.querySelector('label.pick');if(pk)pk.classList.toggle('is-off',on);};
   f.addEventListener('submit',function(e){
     e.preventDefault();
     if(sending)return;
@@ -215,7 +219,7 @@
     var ag=document.getElementById('s-agree');if(!ag.checked){say('出品ルールを確かめて、「出品ルールを守っている品です」にチェックを入れてください。',true);ag.focus();return;}
     if(files.some(function(x){return aiOn()&&x._ai&&x._ai.state==='busy';})){say('AI補正の途中の写真があります。終わってから送ってください。',true);return;}
     var ep=f.getAttribute('data-endpoint'),label=btn.textContent;
-    sending=true;btn.disabled=true;btn.textContent='送信中…';say('送信しています。少しお待ちください。');
+    sending=true;lockPhotos(true);btn.disabled=true;btn.textContent='送信中…';say('送信しています。少しお待ちください。');
     var pack=function(src){return shrink(src).then(function(b){
       if(b.size>3*1024*1024){var er=new Error('写真が大きすぎて送れません。別の写真をお試しください。');er.user=true;throw er;}
       return b64(b).then(function(d){return {type:'image/jpeg',data:d};});
@@ -234,7 +238,7 @@
       msg.scrollIntoView({block:'center'});
     }).catch(function(err){
       say(err&&err.user?err.message:'送信できませんでした。通信状況を確かめて、もう一度お試しください。',true);
-    }).then(function(){sending=false;btn.disabled=false;btn.textContent=label;});
+    }).then(function(){sending=false;lockPhotos(false);btn.disabled=false;btn.textContent=label;});
   });
 })();
 </script>
