@@ -534,3 +534,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ba-row figcaption b{display:block;font-family:var(--f-en);font-weight:500;letter-spacing:.18em;font-size:12px;color:var(--shu)}
 .ba-arrow{font-size:clamp(18px,3vw,30px);color:var(--usuzumi)}
 .ba .note{margin-top:16px}
+
+/* 送料の目安（出品フォーム・管理画面） */
+.shipcalc{background:var(--paper);border:1px solid var(--line);padding:14px 16px;min-width:0}
+.shipcalc .sc-lbl{display:block;font-size:13px;margin-bottom:6px}
+.shipcalc select{width:100%;max-width:100%}
+.shipcalc table{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:14px}
+.shipcalc th,.shipcalc td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+.shipcalc thead th{font-size:12px;color:var(--usuzumi)}
+.shipcalc td{text-align:right;font-family:var(--f-en);font-size:16px;white-space:nowrap}
+.shipcalc .sc-sum{font-size:13px;line-height:1.9;margin:10px 0 0}
+.shipcalc .sc-note{font-size:12px;color:var(--usuzumi);line-height:1.8;margin:8px 0 0}
+.mi-ship{margin-top:10px}
+.mi-ship summary{cursor:pointer;font-size:13px}
+.mi-ship .shipcalc{margin-top:10px}
