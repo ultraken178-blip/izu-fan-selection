@@ -555,3 +555,4 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pthumbs .thumb .ai-tag.bad{background:rgba(176,67,46,.85)}
 .pthumbs .thumb:has(.ai-undo){margin-bottom:30px}
 .pthumbs .thumb .ai-undo{position:absolute;top:auto;right:auto;left:0;bottom:-28px;width:100%;height:24px;border-radius:0;border:1px solid var(--line);background:var(--paper);color:var(--sumi);font-size:11px;line-height:1;cursor:pointer}
+.form label.pick.is-off{opacity:.45;pointer-events:none}
