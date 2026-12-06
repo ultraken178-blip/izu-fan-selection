@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>出品者ログイン・管理画面｜しずおか作り手市場</title>
 <meta name="description" content="しずおか作り手市場の作り手さん向けの管理画面です。売り切れ・一時停止・在庫・内容の変更ができます。">
@@ -106,6 +107,7 @@
 </footer>
 <script src="data/catalog.js"></script>
 <script src="assets/app.js?v=20261206c"></script>
+<script src="assets/shipcalc.js?v=20261206c"></script>
 <script>
 (function(){
   var EP='https://script.google.com/macros/s/AKfycbxg6iNWFrZCdZdwyvbJ46pFObkCMlNFdLEjkuC2Zvzq2sGRwvyRjoOYv5K5_EEY5Y0f7g/exec';
@@ -141,6 +143,7 @@
         '<p class="mi-left">'+(it.left==null?'残りの数：上限なし':'残り <b>'+it.left+'</b> 点')+(it.sold?'（これまでに '+it.sold+' 点売れました）':'')+'</p></div></div>'+
         '<div class="mi-acts">'+acts+'</div>'+
         '<div class="mi-left-edit"><label>残りの数<input type="text" inputmode="numeric" maxlength="4" value="'+(it.left==null?'':it.left)+'" placeholder="上限なし"></label><button type="button" class="btn" data-op="left">数を保存</button></div>'+
+        '<details class="mi-ship"><summary>送料の目安を見る</summary><div class="mi-shipcalc"></div></details>'+
         '<details class="mi-change"><summary>商品名・価格・説明の変更を申請する</summary><form class="mi-form" novalidate>'+
           '<label>商品名<input name="name" maxlength="60" value="'+esc(it.name)+'"></label>'+
           '<label>販売価格（税込・円）<input name="price" inputmode="numeric" maxlength="9" value="'+esc(it.price)+'"></label>'+
@@ -171,6 +174,9 @@
           say('変更を申請しました（受付番号 '+j.no+'・'+(j.changed.join('・')||'メモ')+'）。担当が確認してから反映します。',true);load();
         });
       });
+      var sc=card.querySelector('.mi-ship');
+      if(sc&&window.ShipCalc)sc.addEventListener('toggle',function(){if(sc.open&&!sc.dataset.on){sc.dataset.on='1';
+        window.ShipCalc.mount(sc.querySelector('.mi-shipcalc'),{price:function(){return Number(it.price)||0;},temp:function(){return it.ship||'常温';},category:function(){return it.category||'';}});}});
       box.appendChild(card);
     });
   };

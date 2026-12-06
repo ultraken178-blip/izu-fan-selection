@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>商品を出品する｜しずおか作り手市場</title>
 <meta name="description" content="しずおか作り手市場に出品している作り手さん向けの、商品の出品フォームです。">
@@ -55,6 +56,7 @@
         <label><input type="radio" name="ship" value="常温" checked> 常温</label><label><input type="radio" name="ship" value="冷蔵"> 冷蔵</label><label><input type="radio" name="ship" value="冷凍"> 冷凍</label></fieldset>
       <div class="field"><label class="lbl" for="s-category">カテゴリ</label><select id="s-category" name="category"><option value="">わからない・担当に任せる</option></select></div>
       <div class="field"><label class="lbl" for="s-unit">内容量・サイズ</label><input id="s-unit" name="unit" maxlength="40" placeholder="例：1本（約80g）／M〜Lサイズ"></div>
+      <div class="field"><span class="lbl">送料の目安</span><div id="s-shipcalc"></div></div>
       <div class="field"><label class="lbl" for="s-catch">ひとこと（商品一覧に出る短い説明）</label><input id="s-catch" name="catch" maxlength="60" placeholder="例：天城の沢で3年かけて育てた本わさび。"></div>
       <div class="field"><label class="lbl" for="s-detail">説明</label><textarea id="s-detail" name="detail" rows="6" maxlength="1500" placeholder="つくり方・こだわり・おすすめの食べ方など。食品は、原材料・アレルギー・賞味期限・保存方法もお書きください。"></textarea>
         <p class="note" style="margin:6px 0 0">書ききれないところは、担当が伺って一緒に整えます。</p></div>
@@ -98,6 +100,7 @@
 </footer>
 <script src="data/catalog.js"></script>
 <script src="assets/app.js?v=20261206c"></script>
+<script src="assets/shipcalc.js?v=20261206c"></script>
 <script>
 (function(){
   var f=document.getElementById('sell-form');if(!f)return;
@@ -126,6 +129,13 @@
     th.hidden=false;
   };
   el.price.addEventListener('input',showTake);
+  // 送料の目安
+  if(window.ShipCalc){var scDraw=null;window.ShipCalc.mount(document.getElementById('s-shipcalc'),{
+    price:function(){return Number(norm(el.price.value))||0;},
+    temp:function(){var r=f.querySelector('input[name=ship]:checked');return r?r.value:'常温';},
+    category:function(){return el.category.value;},
+    onChange:function(d){scDraw=d;}});
+    ['input','change'].forEach(function(ev){f.addEventListener(ev,function(e){if(scDraw&&e.target&&/^(price|ship|category)$/.test(e.target.name))scDraw();});});}
   // 写真
   var render=function(){
     box.textContent='';
