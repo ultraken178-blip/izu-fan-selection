@@ -119,7 +119,7 @@
   function bannerInner(m, eager) {
     var img = m.cover || m.photo;
     return '<div class="mk-img">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(m.name) + '"' + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + '>' : fabric(m.pattern, 'ai', '')) + '</div>' +
-      '<div class="mk-txt"><p class="mk-kick">' + makerLines(m).map(esc).join('<br>') + '</p>' +
+      '<div class="mk-txt"><p class="mk-kick">' + makerLines(m).map(esc).join('　') + '</p>' +
       '<' + (eager ? 'h1' : 'h3') + ' class="mk-name">' + esc(m.name) + '</' + (eager ? 'h1' : 'h3') + '>' +
       (m.en ? '<span class="mk-en">' + esc(m.en) + '</span>' : '') + '</div>';
   }

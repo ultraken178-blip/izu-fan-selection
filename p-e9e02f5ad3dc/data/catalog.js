@@ -120,6 +120,39 @@ window.CATALOG = {
       "pattern": "asanoha"
     },
     {
+      "id": "tippaya",
+      "name": "Tippaya（ティパヤ）",
+      "region": "suruga",
+      "city": "清水町",
+      "craft": "タイの家庭料理・たれ",
+      "en": "tippaya thai",
+      "kicker": [
+        "タイ出身の店主ジラがつくる",
+        "ジラタレ"
+      ],
+      "quote": "もう一つの我が家のように。",
+      "story": "駿東郡清水町の、タイの家庭料理のお店です。新鮮な野菜とハーブを使い、注文を受けてから一品ずつ作っています。お店の名前「Tippaya」は、店主ジラの旧姓です。",
+      "history": [
+        {
+          "year": "はじまり",
+          "text": "近所の人や友人を家に招いて、タイの家庭料理をふるまっていました。"
+        },
+        {
+          "year": "2022",
+          "text": "7月、営業許可を取得。"
+        },
+        {
+          "year": "2023",
+          "text": "5月、駿東郡清水町にお店をオープン。"
+        }
+      ],
+      "thoughts": "新鮮な野菜やハーブを使った、体にやさしいタイの家庭料理を、出来たてで味わってほしい。お店に来た人が、もう一つの我が家で過ごすように、心も体も満たされて帰ってほしい。その台所で生まれたたれが、ジラタレです。",
+      "photo": "image/tippaya-cover.jpg",
+      "cover": "image/tippaya-cover.jpg",
+      "pattern": "asanoha",
+      "instagram": "tippayathai"
+    },
+    {
       "id": "test-maker-a",
       "name": "【テスト】作り手A",
       "region": "suruga",
@@ -165,6 +198,22 @@ window.CATALOG = {
         "image/izufan-gelato-4.jpg",
         "image/izufan-gelato-5.jpg",
         "image/izufan-gelato-6.jpg"
+      ]
+    },
+    {
+      "id": "tippaya-jiratare",
+      "maker": "tippaya",
+      "group": "eat",
+      "category": "たれ・調味料",
+      "status": "soon",
+      "price": null,
+      "name": "ジラタレ",
+      "unit": "準備中",
+      "catch": "タイ出身の店主ジラが、お店の台所でつくるたれ。",
+      "detail": "清水町のタイ料理店 Tippaya でつくっているたれです。内容量・原材料・保存方法は準備中です。",
+      "ship": "常温",
+      "images": [
+        "image/tippaya-cover.jpg"
       ]
     },
     {
