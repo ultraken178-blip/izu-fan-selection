@@ -59,7 +59,7 @@
     if (p.images && p.images.length) return '<img src="' + esc(p.images[i || 0]) + '" alt="' + esc(p.name) + '" loading="lazy">';
     return fabric(p.pattern, p.tone, CAT_KANJI[p.category] || '品');
   }
-  function priceHTML(p) { return typeof p.price === 'number' ? '<div class="price">¥' + yen(p.price) + '<small>税込</small></div>' : '<div class="price tbd">価格は準備中</div>'; }
+  function priceHTML(p) { return typeof p.price === 'number' ? '<div class="price">¥' + yen(p.price) + '<small>' + (p.shipIncluded === true ? '税込・送料込み' : '税込') + '</small></div>' : '<div class="price tbd">価格は準備中</div>'; }
   function beforeImg(p) { return p.before && typeof p.before.image === 'string' ? p.before.image : ''; }
   function face(m) { return m.photo ? '<img src="' + esc(m.photo) + '" alt="" loading="lazy">' : fabric(m.pattern, 'ai', ''); }
 
@@ -90,11 +90,12 @@
   function shipping(lines) {
     var S = C.shipping, by = {};
     lines.forEach(function (l) {
-      var b = by[l.p.maker] || (by[l.p.maker] = { sub: 0, cool: false });
+      var b = by[l.p.maker] || (by[l.p.maker] = { sub: 0, cool: false, included: true });
       b.sub += l.p.price * l.n; if (l.p.ship === '冷蔵' || l.p.ship === '冷凍') b.cool = true;
+      if (l.p.shipIncluded !== true) b.included = false; // 送料込みの品だけの作り手は送料なし
     });
     var total = 0, n = 0;
-    Object.keys(by).forEach(function (k) { n++; var b = by[k]; if (!(S.freeOver && b.sub >= S.freeOver)) total += S.base + (b.cool ? S.cool : 0); });
+    Object.keys(by).forEach(function (k) { n++; var b = by[k]; if (!(b.included || (S.freeOver && b.sub >= S.freeOver))) total += S.base + (b.cool ? S.cool : 0); });
     return { total: total, makers: n };
   }
 
@@ -226,7 +227,7 @@
       '<div class="buy"><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">' + esc(p.category) + '</span><span class="tag">' + esc((C.regions[m.region] || {}).name) + '・' + esc(m.city) + '</span>' + (p.stock === 1 ? '<span class="tag" style="color:var(--shu);border-color:var(--shu)">一点もの</span>' : '') + '</div>' +
       '<h1>' + esc(p.name) + '</h1><p class="catch">' + esc(p.catch) + '</p>' +
       priceHTML(p) +
-      '<dl class="specs"><dt>内容</dt><dd>' + esc(p.unit) + '</dd><dt>お届け</dt><dd>' + esc(p.ship) + '便／作り手から直接お届けします</dd><dt>送料</dt><dd>' + esc(C.shipping.note) + '</dd><dt>作り手</dt><dd><a href="' + href('maker', m.id) + '">' + esc(m.name) + '</a></dd></dl>' +
+      '<dl class="specs"><dt>内容</dt><dd>' + esc(p.unit) + '</dd><dt>お届け</dt><dd>' + esc(p.ship) + '便／作り手から直接お届けします</dd><dt>送料</dt><dd>' + (p.shipIncluded === true ? '送料込みの価格です。この作り手の送料込みの品だけのご注文なら、送料はかかりません。' : esc(C.shipping.note)) + '</dd><dt>作り手</dt><dd><a href="' + href('maker', m.id) + '">' + esc(m.name) + '</a></dd></dl>' +
       buy + '<p class="note" style="margin-top:18px">' + esc(p.detail) + '</p></div>' +
       (beforeImg(p) ? '<section class="ba"><span class="eyebrow">BEFORE / AFTER</span><h2>この着物から、仕立て直しました</h2>' +
         '<div class="ba-row"><figure><img src="' + esc(beforeImg(p)) + '" alt="仕立て直す前の' + esc(p.before.label || '着物') + '" loading="lazy"><figcaption><b>BEFORE</b>' + esc(p.before.label || 'もとの着物') + '</figcaption></figure>' +

@@ -12,6 +12,7 @@
  *     history：ブランドヒストリー。文章か、年表にするときは year（年）と text（できごと）の組を並べる（なければ story）
  *     thoughts：想いの文章（quote の下に出る）
  * ・商品の任意の項目：before：リメイク前の着物（image に写真、label に「黒留袖」などの呼び名）。商品ページに「仕立て直す前の着物」として並べて出す
+ * ・shipIncluded：true にすると「送料込み」。その作り手の送料込みの品だけのご注文なら、送料をいただかない
  * ・price：まだ決まっていないときは null（「価格は準備中」と出る。status は soon のまま）
  * ・group：eat=食す / wear=纏う
  * ・region（旧国名）：izu=伊豆 / suruga=駿河 / totomi=遠江
@@ -201,20 +202,40 @@ window.CATALOG = {
       ]
     },
     {
-      "id": "tippaya-jiratare",
       "maker": "tippaya",
       "group": "eat",
       "category": "たれ・調味料",
-      "status": "soon",
-      "price": null,
-      "name": "ジラタレ",
-      "unit": "準備中",
-      "catch": "タイ出身の店主ジラが、お店の台所でつくるたれ。",
-      "detail": "清水町のタイ料理店 Tippaya でつくっているたれです。内容量・原材料・保存方法は準備中です。",
+      "status": "on",
       "ship": "常温",
+      "shipIncluded": true,
       "images": [
+        "image/tippaya-jiratare.jpg",
         "image/tippaya-cover.jpg"
-      ]
+      ],
+      "id": "tippaya-jiratare",
+      "name": "ジラタレ",
+      "price": 1900,
+      "unit": "1瓶",
+      "catch": "店主ジラ特製のたれ。すっきりした辛味で、何にかけても合います。",
+      "detail": "清水町のタイ料理店 Tippaya の店主ジラが、お店の台所でつくっているたれです。すっきりした辛味が特徴で、肉にも野菜にも、ごはんにも。送料込みの価格です。"
+    },
+    {
+      "maker": "tippaya",
+      "group": "eat",
+      "category": "たれ・調味料",
+      "status": "on",
+      "ship": "常温",
+      "shipIncluded": true,
+      "images": [
+        "image/tippaya-jiratare.jpg",
+        "image/tippaya-cover.jpg"
+      ],
+      "id": "tippaya-jiratare-6",
+      "name": "ジラタレ 6本セット",
+      "price": 6800,
+      "unit": "6瓶",
+      "catch": "6本まとめて、1本あたりがお得なセット。おすそ分けや手みやげにも。",
+      "detail": "清水町のタイ料理店 Tippaya の店主ジラ特製のたれを6本セットで。すっきりした辛味で、何にかけても合います。送料込みの価格です。"
     },
     {
       "maker": "amanoya-gofuku",
