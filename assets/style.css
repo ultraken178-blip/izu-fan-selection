@@ -556,3 +556,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pthumbs .thumb:has(.ai-undo){margin-bottom:30px}
 .pthumbs .thumb .ai-undo{position:absolute;top:auto;right:auto;left:0;bottom:-28px;width:100%;height:24px;border-radius:0;border:1px solid var(--line);background:var(--paper);color:var(--sumi);font-size:11px;line-height:1;cursor:pointer}
 .form label.pick.is-off{opacity:.45;pointer-events:none}
+
+/* ヘッダー：カートの隣の「出品者」ログイン */
+.gnav a.mng-link{display:flex!important;flex-direction:column;align-items:center;gap:1px;padding:4px 6px;text-decoration:none}
+.mng-link svg{width:22px;height:22px}
+.gnav a.mng-link span{white-space:nowrap;font-family:var(--f-sans);font-size:10px;font-weight:500;letter-spacing:.08em;color:var(--sumi)}
+.gnav a.mng-link:hover span,.gnav a.mng-link:hover{color:var(--shu)}
+
+/* 出品のご案内：申し込みへのボタン */
+.apply-cta{max-width:560px;margin:32px auto 0;text-align:center}
+.apply-btn{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 56px 20px;background:var(--shu);color:#FBF3EA;text-decoration:none;box-shadow:0 10px 24px rgba(176,67,46,.22);transition:background .2s,transform .2s}
+.apply-btn:hover{background:#8F3524;transform:translateY(-2px)}
+.apply-btn .t{font-family:var(--f-min);font-weight:700;font-size:clamp(20px,2.6vw,24px);letter-spacing:.16em}
+.apply-btn .s{font-size:12px;letter-spacing:.06em;opacity:.9}
+.apply-btn .arr{position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:22px}
+.apply-cta .note{margin-top:12px}
+@media (max-width:560px){.apply-btn{padding:20px 44px 18px}.apply-btn .arr{right:14px}}
