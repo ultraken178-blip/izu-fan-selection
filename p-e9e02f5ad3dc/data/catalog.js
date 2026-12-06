@@ -210,7 +210,7 @@ window.CATALOG = {
       "shipIncluded": true,
       "images": [
         "image/tippaya-jiratare.jpg",
-        "image/tippaya-cover.jpg"
+        "image/tippaya-jiratare-photo.jpg"
       ],
       "id": "tippaya-jiratare",
       "name": "ジラタレ",
@@ -227,8 +227,8 @@ window.CATALOG = {
       "ship": "常温",
       "shipIncluded": true,
       "images": [
-        "image/tippaya-jiratare.jpg",
-        "image/tippaya-cover.jpg"
+        "image/tippaya-jiratare-6.jpg",
+        "image/tippaya-jiratare-photo.jpg"
       ],
       "id": "tippaya-jiratare-6",
       "name": "ジラタレ 6本セット",
