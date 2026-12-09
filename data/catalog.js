@@ -4,7 +4,7 @@
  * ・この「=」の右側は JSON の書き方で書いてください（キーも文字列も "ダブルクォート"、最後の要素のあとにカンマを付けない）。
  *   カード決済のサーバー（Google Apps Script）がこのファイルを読んで、価格を確かめています。
  * ・sample: true はサンプル。本番のカード決済（本番キー）では買えないようにしてあります。
- * ・公開前のため、掲載は許可をもらった商品だけ（いまは伊豆ファン倶楽部ジェラート1点・status: soon で販売前）。見本は EC/catalog_samples.json に保管。
+ * ・掲載は許可をもらった商品だけ。見本は EC/catalog_samples.json に保管。
  * ・作り手（makers）の任意の項目：
  *     en：ローマ字（バナーと作り手ページの名前の下に小さく出る）
  *     kicker：名前の上に出す短いことば（2行まで。例 ["駿河竹千筋細工", "三代目の工房"]）。なければ「品の種類」と「地域・市町」
@@ -152,31 +152,6 @@ window.CATALOG = {
       "cover": "image/tippaya-cover.jpg",
       "pattern": "asanoha",
       "instagram": "tippayathai"
-    },
-    {
-      "id": "test-maker-a",
-      "name": "【テスト】作り手A",
-      "region": "suruga",
-      "city": "テスト市",
-      "craft": "テスト",
-      "quote": "決済の試験用です。",
-      "story": "カード決済の試験のための作り手です。公開前に必ず消します。",
-      "photo": "image/hero-fuji.jpg",
-      "pattern": "seigaiha",
-      "test": true,
-      "instagram": "machi_pro_test"
-    },
-    {
-      "id": "test-maker-b",
-      "name": "【テスト】作り手B",
-      "region": "suruga",
-      "city": "テスト町",
-      "craft": "テスト",
-      "quote": "決済の試験用です。",
-      "story": "カード決済の試験のための作り手です。公開前に必ず消します。",
-      "photo": "image/hero-fuji.jpg",
-      "pattern": "seigaiha",
-      "test": true
     }
   ],
   "products": [
@@ -346,60 +321,6 @@ window.CATALOG = {
         "image": "image/amanoya-skirt-a-kimono.jpg",
         "label": "格子の着物"
       }
-    },
-    {
-      "id": "test-a-1",
-      "maker": "test-maker-a",
-      "group": "eat",
-      "category": "スイーツ",
-      "status": "on",
-      "sample": true,
-      "test": true,
-      "name": "【テスト】商品A-1",
-      "price": 1000,
-      "unit": "1点",
-      "catch": "決済の試験用の商品です。",
-      "detail": "カード決済の試験のための商品です。お届けはしません。",
-      "ship": "常温",
-      "images": [
-        "image/hero-fuji.jpg"
-      ]
-    },
-    {
-      "id": "test-a-2",
-      "maker": "test-maker-a",
-      "group": "eat",
-      "category": "スイーツ",
-      "status": "on",
-      "sample": true,
-      "test": true,
-      "name": "【テスト】商品A-2",
-      "price": 2000,
-      "unit": "1点",
-      "catch": "決済の試験用の商品です。",
-      "detail": "カード決済の試験のための商品です。お届けはしません。",
-      "ship": "常温",
-      "images": [
-        "image/hero-fuji.jpg"
-      ]
-    },
-    {
-      "id": "test-b-1",
-      "maker": "test-maker-b",
-      "group": "eat",
-      "category": "スイーツ",
-      "status": "on",
-      "sample": true,
-      "test": true,
-      "name": "【テスト】商品B-1",
-      "price": 1500,
-      "unit": "1点",
-      "catch": "決済の試験用の商品です。",
-      "detail": "カード決済の試験のための商品です。お届けはしません。",
-      "ship": "冷蔵",
-      "images": [
-        "image/hero-fuji.jpg"
-      ]
     }
   ]
 };
